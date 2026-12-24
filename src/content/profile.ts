@@ -2,6 +2,7 @@ import { profileSchema } from "./schema";
 
 // Fuente única del contenido del sitio, del chat y de llms.txt.
 // Datos tomados de Perfil_Profesional_Rolando_Yanique.md (actualizado 2026-12-11).
+// EsApp: contrato presencial finalizado el 2026-12-01; mención pública del BNB confirmada por Rolando.
 // parse() valida en build: un dato mal formado rompe el build en vez de publicarse.
 export const profile = profileSchema.parse({
   name: "Rolando Yanique Céspedes",
@@ -226,7 +227,7 @@ export const profile = profileSchema.parse({
   experience: [
     {
       company: "EsApp",
-      context: { es: "Consultora · proyecto para el Banco Nacional de Bolivia", en: "Consultancy · project for Banco Nacional de Bolivia" },
+      context: { es: "Consultora · proyecto para el Banco Nacional de Bolivia · presencial", en: "Consultancy · project for Banco Nacional de Bolivia · on-site" },
       role: { es: "Desarrollador Full Stack", en: "Full Stack Developer" },
       start: "2025-11",
       end: "2026-12",
