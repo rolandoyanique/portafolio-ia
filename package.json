@@ -1,0 +1,18 @@
+{
+  "name": "rolando-prime-portfolio",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -n web,api -c cyan,green \"npm run dev --workspace=@portfolio/web\" \"npm run dev --workspace=@portfolio/api\"",
+    "dev:web": "npm run dev --workspace=@portfolio/web",
+    "dev:api": "npm run dev --workspace=@portfolio/api",
+    "build": "npm run build --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
