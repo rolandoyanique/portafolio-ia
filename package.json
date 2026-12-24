@@ -1,18 +1,28 @@
 {
-  "name": "rolando-prime-portfolio",
-  "version": "0.1.0",
+  "name": "rolando-yanique-portfolio",
+  "version": "1.0.0",
   "private": true,
-  "workspaces": [
-    "apps/*"
-  ],
+  "type": "module",
   "scripts": {
-    "dev": "concurrently -n web,api -c cyan,green \"npm run dev --workspace=@portfolio/web\" \"npm run dev --workspace=@portfolio/api\"",
-    "dev:web": "npm run dev --workspace=@portfolio/web",
-    "dev:api": "npm run dev --workspace=@portfolio/api",
-    "build": "npm run build --workspaces --if-present",
-    "test": "npm run test --workspaces --if-present"
+    "dev": "astro dev",
+    "build": "astro build",
+    "check": "astro check",
+    "test": "vitest run",
+    "db:migrate:local": "cf d1 migrations apply --local",
+    "db:migrate:remote": "cf d1 migrations apply",
+    "deploy": "cf deploy"
+  },
+  "dependencies": {
+    "@astrojs/cloudflare": "^15.0.0",
+    "@fontsource-variable/jetbrains-mono": "^5.3.1",
+    "@fontsource-variable/space-grotesk": "^5.3.1",
+    "astro": "^7.5.3"
   },
   "devDependencies": {
-    "concurrently": "^9.1.2"
+    "@astrojs/check": "^0.9.12",
+    "cf": "^1.4.0",
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.172.1"
   }
 }

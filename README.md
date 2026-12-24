@@ -1,52 +1,82 @@
-# Rolando Prime Portfolio
+# Portafolio · Rolando Yanique Céspedes
 
-Portfolio Full Stack de Rolando Yanique Cespedes, inspirado visualmente en Rick y Morty. El frontend usa React y Vite; la API usa Fastify y puede persistir contenido y mensajes de contacto en PostgreSQL.
+Portafolio personal en Astro, desplegado en Cloudflare Workers. Es estático salvo dos endpoints:
+
+- `/api/chat`: "Pregúntale a mi CV", un asistente con Gemini (nivel gratuito).
+- `/api/contact`: formulario de contacto, guardado en Cloudflare D1.
+
+También publica `/llms.txt`, `/llms-en.txt` y `/profile.json` para buscadores y agentes de IA, y JSON-LD `Person` para SEO.
 
 ## Requisitos
 
-- Node.js 22 o superior
-- npm 10 o superior
-- Docker Desktop para ejecutar PostgreSQL localmente
+- Node.js 22.23.4 o superior (Astro 7 y el CLI `cf` no funcionan con versiones anteriores).
+- Cuenta gratuita de Cloudflare (solo para desplegar).
+- Clave gratuita de Gemini en <https://aistudio.google.com/apikey> (opcional en local).
 
-## Inicio rápido
+## Desarrollo local
 
 ```powershell
 npm install
-docker compose up -d postgres
-Copy-Item apps\api\.env.example apps\api\.env
-npm run db:migrate --workspace=@portfolio/api
-npm run dev
+Copy-Item .dev.vars.example .dev.vars      # pega tu GEMINI_API_KEY (opcional)
+npm run db:migrate:local -- 00000000-0000-4000-8000-000000000001
+npm run dev                                 # http://localhost:4321
 ```
 
-- Frontend: `http://localhost:5173`
-- API: `http://localhost:3000`
-- Health check: `http://localhost:3000/health`
-- PostgreSQL: `127.0.0.1:5433` (se usa `5433` para no interferir con instalaciones locales existentes)
-
-Si `DATABASE_URL` no está configurada, la API inicia con contenido estático y guarda los mensajes solo en memoria. Es útil para diseñar el frontend, pero no persiste contactos.
-
-## Comandos
+El ID que se pasa a `db:migrate:local` debe ser el mismo que `D1_DATABASE_ID` en `cloudflare.config.ts`.
+Sin clave de Gemini, el chat muestra las preguntas frecuentes en lugar de responder.
 
 ```powershell
-npm run dev
+npm test         # pruebas (Vitest)
+npm run check    # tipos (astro check)
 npm run build
-npm run test
-npm run db:migrate --workspace=@portfolio/api
 ```
 
-## Arquitectura
+## Editar el contenido
+
+Todo el contenido está en un solo archivo, `src/content/profile.ts`, en español e inglés.
+Lo usan la página, el chat, `llms.txt` y `profile.json`. El esquema en `src/content/schema.ts`
+valida los datos: un dato mal formado rompe el build en vez de publicarse.
+
+- **CV en PDF:** copia el archivo a `public/cv/` y agrega `cvPdf: "/cv/<archivo>.pdf"`.
+- **Foto:** cópiala a `public/images/` y agrega `photo`.
+- **Capturas de proyectos:** cópialas a `public/images/` y agrega `image` en cada proyecto.
+- **Textos de la interfaz:** están en `src/i18n/ui.ts`.
+
+## Primer despliegue en Cloudflare
+
+```powershell
+npx cf login
+npx cf d1 create portfolio                   # copia el UUID que devuelve
+# pega el UUID en D1_DATABASE_ID dentro de cloudflare.config.ts
+npm run db:migrate:remote -- <UUID>
+npx cf secret put GEMINI_API_KEY
+npm run deploy
+```
+
+Después del primer deploy, define `SITE_URL` con la URL pública (o con tu dominio) para que el
+canonical, el hreflang y `llms.txt` apunten bien.
+
+## Ver los mensajes de contacto
+
+```powershell
+npx cf d1 raw <UUID> --sql "SELECT created_at, name, email, message FROM contact_messages ORDER BY created_at DESC"
+```
+
+## Límites del chat
+
+- 10 preguntas por IP cada 10 minutos y 150 por día en total (`src/lib/rate-limit.ts`).
+- El nivel gratuito de Gemini cambia sin aviso. Si el modelo deja de ser gratuito, cambia
+  `GEMINI_MODEL` en `cloudflare.config.ts`. Revisa los límites vigentes en Google AI Studio.
+- En el nivel gratuito, Google puede usar las conversaciones para mejorar sus modelos. El
+  asistente solo recibe el contenido público de `profile.ts`.
+
+## Estructura
 
 ```text
-apps/web  React, Vite y TypeScript
-apps/api  Fastify, TypeScript y Clean Architecture
-  domain          entidades y contratos
-  application     casos de uso
-  infrastructure  PostgreSQL, repositorios y datos semilla
-  presentation    rutas y validación HTTP
+src/content/     perfil (fuente única) y esquema Zod
+src/components/  Home, Chat y ContactForm
+src/lib/         chat (Gemini), contacto, límites de uso, formato, perfil en Markdown
+src/pages/       es (/), en (/en/), api/, llms.txt, profile.json
+migrations/      esquema D1
+tests/           pruebas de contenido y API
 ```
-
-La tabla `portfolio_content` contiene el documento público del portfolio. `contact_messages` registra los mensajes recibidos. Al iniciar por primera vez con PostgreSQL, la API carga el contenido semilla derivado del CV.
-
-## Contenido Pendiente
-
-Los cuatro proyectos del sitio están marcados como `CONCEPTO`. Reemplázalos cuando existan capturas, enlaces y descripciones públicas de proyectos reales.

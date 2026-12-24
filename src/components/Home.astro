@@ -1,0 +1,229 @@
+---
+import { profile } from "../content/profile";
+import type { Locale } from "../content/schema";
+import { ui } from "../i18n/ui";
+import { formatYearMonth, yearsSince } from "../lib/format";
+import Chat from "./Chat.astro";
+import ContactForm from "./ContactForm.astro";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = ui[locale];
+const l = (value: Record<Locale, string>) => value[locale];
+const years = yearsSince(profile.careerStart);
+const featured = profile.projects.filter((project) => project.featured);
+const more = profile.projects.filter((project) => !project.featured);
+const otherLocaleHref = locale === "es" ? "/en/" : "/";
+---
+
+<header class="site-header">
+  <div class="container header-row">
+    <a class="brand" href="#top">{profile.shortName}</a>
+    <nav aria-label={locale === "es" ? "Principal" : "Main"}>
+      <a href="#proyectos">{t.nav.work}</a>
+      <a href="#ia">{t.nav.ai}</a>
+      <a href="#experiencia">{t.nav.experience}</a>
+      <a href="#contacto">{t.nav.contact}</a>
+    </nav>
+    <div class="header-tools">
+      <a class="tool-link" href={otherLocaleHref} hreflang={locale === "es" ? "en" : "es"}>{t.langSwitch}</a>
+      <button class="icon-button" type="button" data-theme-toggle aria-label={t.themeToggle}>
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 3a9 9 0 1 0 9 9A7 7 0 0 1 12 3Z" /></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero container" id="top">
+    <p class="badge"><span class="dot" aria-hidden="true"></span>{l(profile.availability)}</p>
+    <h1>{profile.name}</h1>
+    <p class="hero-role">{l(profile.roles[0].title)}</p>
+    <p class="hero-summary">{l(profile.summary)}</p>
+    <div class="hero-actions">
+      <a class="button button-primary" href="#contacto">{t.ctaContact}</a>
+      <a class="button" href="#ia">{t.ctaAsk}</a>
+      {profile.cvPdf && <a class="button" href={profile.cvPdf} download>{t.ctaCv}</a>}
+    </div>
+    <dl class="metrics">
+      <div><dt>{years}+</dt><dd>{t.yearsLabel}</dd></div>
+      {profile.metrics.map((metric) => <div><dt>{metric.value}</dt><dd>{l(metric.label)}</dd></div>)}
+    </dl>
+  </section>
+
+  <section class="container section" aria-labelledby="roles-title">
+    <h2 id="roles-title" class="section-title">{t.sections.roles}</h2>
+    <div class="grid-3">
+      {profile.roles.map((role) => (
+        <article class="card">
+          <h3>{l(role.title)}</h3>
+          <p>{l(role.evidence)}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="container section" id="proyectos" aria-labelledby="work-title">
+    <h2 id="work-title" class="section-title">{t.sections.work}</h2>
+    <div class="projects">
+      {featured.map((project) => (
+        <article class="card project">
+          {project.image && <img src={project.image} alt="" loading="lazy" width="640" height="360" />}
+          <p class="eyebrow">{project.kind === "professional" ? t.project.professional : t.project.personal}</p>
+          <h3>{l(project.title)}</h3>
+          <p>{l(project.summary)}</p>
+          <dl class="case">
+            <div><dt>{t.project.challenge}</dt><dd>{l(project.challenge)}</dd></div>
+            <div><dt>{t.project.outcome}</dt><dd>{l(project.outcome)}</dd></div>
+            <div><dt>{t.project.role}</dt><dd>{l(project.role)}</dd></div>
+          </dl>
+          <ul class="tags">{project.tech.map((tech) => <li>{tech}</li>)}</ul>
+          <p class="links">
+            {project.repo && <a href={project.repo} rel="noopener" target="_blank">{t.project.code} ↗</a>}
+            {project.demo && <a href={project.demo} rel="noopener" target="_blank">{t.project.demo} ↗</a>}
+            {!project.repo && !project.demo && <span class="muted">{t.project.privateCode}</span>}
+          </p>
+        </article>
+      ))}
+    </div>
+
+    {more.length > 0 && (
+      <>
+        <h3 class="subsection-title">{t.sections.morework}</h3>
+        <ul class="more-projects">
+          {more.map((project) => (
+            <li>
+              <div>
+                <strong>{l(project.title)}</strong>
+                <span class="muted">{l(project.outcome)}</span>
+              </div>
+              {project.repo && <a href={project.repo} rel="noopener" target="_blank">{t.project.code} ↗</a>}
+            </li>
+          ))}
+        </ul>
+      </>
+    )}
+  </section>
+
+  <section class="container section" id="ia" aria-labelledby="ai-title">
+    <h2 id="ai-title" class="section-title">{t.sections.ai}</h2>
+    <div class="ai-layout">
+      <ol class="steps">
+        {profile.aiWorkflow.map((step) => (
+          <li>
+            <h3>{l(step.title)}</h3>
+            <p>{l(step.body)}</p>
+          </li>
+        ))}
+      </ol>
+      <Chat locale={locale} />
+    </div>
+  </section>
+
+  <section class="container section" id="experiencia" aria-labelledby="exp-title">
+    <h2 id="exp-title" class="section-title">{t.sections.experience}</h2>
+    <ol class="timeline">
+      {profile.experience.map((job) => (
+        <li>
+          <div class="timeline-head">
+            <h3>{l(job.role)} <span class="muted">· {job.company}</span></h3>
+            <p class="period">
+              <time datetime={job.start}>{formatYearMonth(job.start, locale)}</time> –{" "}
+              {job.end ? <time datetime={job.end}>{formatYearMonth(job.end, locale)}</time> : t.present}
+            </p>
+          </div>
+          {job.context && <p class="muted">{l(job.context)}</p>}
+          {job.highlights.length > 0 && <ul>{job.highlights.map((highlight) => <li>{l(highlight)}</li>)}</ul>}
+          {job.tech.length > 0 && <ul class="tags">{job.tech.map((tech) => <li>{tech}</li>)}</ul>}
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="container section" aria-labelledby="skills-title">
+    <h2 id="skills-title" class="section-title">{t.sections.skills}</h2>
+    <div class="grid-3">
+      {profile.skills.map((skill) => (
+        <div class="card">
+          <h3>{l(skill.group)}</h3>
+          <ul class="tags">{skill.items.map((item) => <li>{item}</li>)}</ul>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="cred-title">
+    <h2 id="cred-title" class="section-title">{t.sections.credentials}</h2>
+    <div class="grid-2">
+      <div class="card">
+        <h3>{t.certifications}</h3>
+        <ul class="plain">
+          {profile.certifications.map((cert) => (
+            <li>
+              <strong>{cert.name}</strong>
+              <span class="muted">{cert.issuer} · {formatYearMonth(cert.date, locale)} · {t.credentialId} <code>{cert.credentialId}</code></span>
+            </li>
+          ))}
+        </ul>
+        <h3>{t.aiTraining}</h3>
+        <ul class="plain">
+          {profile.aiTraining.map((course) => (
+            <li>
+              <strong>{course.name}</strong>
+              <span class="muted">{course.issuer} · {course.year}{course.hours && ` · ${course.hours} h`}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div class="card">
+        <h3>{t.education}</h3>
+        <ul class="plain">
+          {profile.education.map((item) => (
+            <li>
+              <strong>{l(item.title)}</strong>
+              <span class="muted">{item.institution} · {item.period} · {l(item.status)}</span>
+            </li>
+          ))}
+        </ul>
+        <h3>{t.learning}</h3>
+        <ul class="tags">{profile.learning.map((item) => <li>{l(item)}</li>)}</ul>
+        <h3>{t.languages}</h3>
+        <ul class="plain">
+          {profile.languages.map((language) => <li>{l(language.name)} <span class="muted">· {l(language.level)}</span></li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="container section" id="contacto" aria-labelledby="contact-title">
+    <h2 id="contact-title" class="section-title">{t.sections.contact}</h2>
+    <div class="grid-2">
+      <div>
+        <p class="lead">{t.contact.lead}</p>
+        <p><a class="contact-email" href={`mailto:${profile.email}`}>{profile.email}</a></p>
+        <p class="links">
+          <a href={profile.links.linkedin} rel="noopener" target="_blank">LinkedIn ↗</a>
+          <a href={profile.links.github} rel="noopener" target="_blank">GitHub ↗</a>
+        </p>
+      </div>
+      <ContactForm locale={locale} />
+    </div>
+  </section>
+</main>
+
+<footer class="container site-footer">
+  <p>© {new Date().getFullYear()} {profile.name}</p>
+  <p class="muted">{t.footer} <a href={locale === "es" ? "/llms.txt" : "/llms-en.txt"}>llms.txt</a> · <a href="/profile.json">profile.json</a></p>
+</footer>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>("[data-theme-toggle]");
+  toggle?.addEventListener("click", () => {
+    const next = document.documentElement.dataset.theme === "light" ? "dark" : "light";
+    document.documentElement.dataset.theme = next;
+    localStorage.setItem("theme", next);
+  });
+</script>

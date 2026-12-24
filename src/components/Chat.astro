@@ -1,0 +1,102 @@
+---
+import { profile } from "../content/profile";
+import type { Locale } from "../content/schema";
+import { ui } from "../i18n/ui";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = ui[locale].chat;
+---
+
+<div
+  class="card chat"
+  data-chat
+  data-locale={locale}
+  data-label-you={t.you}
+  data-label-assistant={t.assistant}
+  data-label-send={t.send}
+  data-label-sending={t.sending}
+  data-label-error={t.error}
+>
+  <h3>{t.title}</h3>
+  <p class="muted small">{t.intro}</p>
+  <div class="chat-log" data-chat-log role="log" aria-live="polite"></div>
+  <form class="chat-form" data-chat-form>
+    <label class="visually-hidden" for={`chat-input-${locale}`}>{t.title}</label>
+    <input id={`chat-input-${locale}`} name="question" required maxlength="500" autocomplete="off" placeholder={t.placeholder} />
+    <button class="button button-primary" type="submit">{t.send}</button>
+  </form>
+  <div class="chat-fallback" data-chat-fallback hidden>
+    <p class="muted small">{t.fallback}</p>
+    {profile.faq.map((item) => (
+      <details>
+        <summary>{item.question[locale]}</summary>
+        <p>{item.answer[locale]}</p>
+      </details>
+    ))}
+  </div>
+</div>
+
+<script>
+  type Message = { role: "user" | "model"; text: string };
+
+  for (const root of document.querySelectorAll<HTMLElement>("[data-chat]")) {
+    const form = root.querySelector<HTMLFormElement>("[data-chat-form]")!;
+    const log = root.querySelector<HTMLElement>("[data-chat-log]")!;
+    const fallback = root.querySelector<HTMLElement>("[data-chat-fallback]")!;
+    const button = form.querySelector<HTMLButtonElement>("button")!;
+    const labels = root.dataset;
+    const history: Message[] = [];
+
+    const append = (role: Message["role"] | "error", text: string) => {
+      const item = document.createElement("p");
+      item.className = `chat-message chat-message--${role}`;
+      const who = document.createElement("strong");
+      who.textContent = role === "user" ? labels.labelYou! : labels.labelAssistant!;
+      item.append(who, document.createTextNode(` ${text}`)); // textContent: nunca HTML del modelo
+      log.append(item);
+      log.scrollTop = log.scrollHeight;
+    };
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const input = form.elements.namedItem("question") as HTMLInputElement;
+      const question = input.value.trim();
+      if (!question) return;
+
+      append("user", question);
+      history.push({ role: "user", text: question });
+      input.value = "";
+      button.disabled = true;
+      button.textContent = labels.labelSending!;
+
+      try {
+        const response = await fetch("/api/chat", {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({ locale: labels.locale, messages: history.slice(-12) })
+        });
+        const data = (await response.json()) as { answer?: string; fallback?: boolean };
+        if (data.answer) {
+          append("model", data.answer);
+          history.push({ role: "model", text: data.answer });
+        } else if (data.fallback) {
+          history.pop();
+          fallback.hidden = false;
+        } else {
+          history.pop();
+          append("error", labels.labelError!);
+        }
+      } catch {
+        history.pop();
+        append("error", labels.labelError!);
+      } finally {
+        button.disabled = false;
+        button.textContent = labels.labelSend!;
+      }
+    });
+  }
+</script>

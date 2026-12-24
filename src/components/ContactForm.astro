@@ -1,0 +1,60 @@
+---
+import type { Locale } from "../content/schema";
+import { ui } from "../i18n/ui";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = ui[locale].contact;
+---
+
+<form
+  class="card contact-form"
+  data-contact
+  data-locale={locale}
+  data-label-send={t.send}
+  data-label-sending={t.sending}
+  data-label-success={t.success}
+  data-label-error={t.error}
+>
+  <label>{t.name}<input name="name" required minlength="2" maxlength="100" autocomplete="name" /></label>
+  <label>{t.email}<input name="email" type="email" required maxlength="254" autocomplete="email" /></label>
+  <label>{t.message}<textarea name="message" required minlength="10" maxlength="2000" rows="5"></textarea></label>
+  <label class="visually-hidden" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off" /></label>
+  <button class="button button-primary" type="submit">{t.send}</button>
+  <p class="form-status" role="status" data-contact-status></p>
+</form>
+
+<script>
+  for (const form of document.querySelectorAll<HTMLFormElement>("[data-contact]")) {
+    const status = form.querySelector<HTMLElement>("[data-contact-status]")!;
+    const button = form.querySelector<HTMLButtonElement>("button")!;
+    const labels = form.dataset;
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      button.disabled = true;
+      button.textContent = labels.labelSending!;
+      status.textContent = "";
+
+      const body = { ...Object.fromEntries(new FormData(form)), locale: labels.locale };
+      try {
+        const response = await fetch("/api/contact", {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify(body)
+        });
+        if (!response.ok) throw new Error(String(response.status));
+        form.reset();
+        status.textContent = labels.labelSuccess!;
+      } catch {
+        status.textContent = labels.labelError!;
+      } finally {
+        button.disabled = false;
+        button.textContent = labels.labelSend!;
+      }
+    });
+  }
+</script>

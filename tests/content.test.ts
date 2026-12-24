@@ -1,0 +1,50 @@
+import { describe, expect, it } from "vitest";
+import { profile } from "../src/content/profile";
+import { formatYearMonth, yearsSince } from "../src/lib/format";
+import { profileToMarkdown } from "../src/lib/profile-text";
+
+describe("profile", () => {
+  it("tiene slugs de proyecto únicos", () => {
+    const slugs = profile.projects.map((project) => project.slug);
+    expect(new Set(slugs).size).toBe(slugs.length);
+  });
+
+  it("ordena la experiencia de la más reciente a la más antigua y sin fechas invertidas", () => {
+    for (const job of profile.experience) {
+      if (job.end) expect(job.end >= job.start).toBe(true);
+    }
+    const starts = profile.experience.map((job) => job.start);
+    expect([...starts].sort().reverse()).toEqual(starts);
+  });
+
+  it("usa el cargo oficial de Daza Software y su fecha de fin certificada", () => {
+    const daza = profile.experience.find((job) => job.company.startsWith("Daza"));
+    expect(daza?.role.es).toBe("Analista y Programador Senior");
+    expect(daza?.end).toBe("2021-04");
+  });
+});
+
+describe("format", () => {
+  it("calcula años completos desde el inicio de carrera", () => {
+    expect(yearsSince("2014-02", new Date(2026, 11, 24))).toBe(12);
+    expect(yearsSince("2014-02", new Date(2027, 0, 31))).toBe(12);
+    expect(yearsSince("2014-02", new Date(2027, 1, 1))).toBe(13);
+  });
+
+  it("formatea año-mes por idioma", () => {
+    expect(formatYearMonth("2023-08", "en")).toBe("Aug 2023");
+    expect(formatYearMonth("2023-08", "es")).toMatch(/ago.*2023/);
+  });
+});
+
+describe("profileToMarkdown", () => {
+  it("incluye experiencia, certificaciones y contacto en ambos idiomas", () => {
+    for (const locale of ["es", "en"] as const) {
+      const text = profileToMarkdown(profile, locale, new Date(2026, 11, 24));
+      expect(text).toContain("# Rolando Yanique Céspedes");
+      expect(text).toContain("102100473MYSQLIMPOCA");
+      expect(text).toContain(profile.email);
+      expect(text).toContain("12+");
+    }
+  });
+});
