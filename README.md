@@ -34,10 +34,15 @@ npm run build
 ## Editar el contenido
 
 Todo el contenido está en un solo archivo, `src/content/profile.ts`, en español e inglés.
-Lo usan la página, el chat, `llms.txt` y `profile.json`. El esquema en `src/content/schema.ts`
-valida los datos: un dato mal formado rompe el build en vez de publicarse.
+Lo usan la página, el chat, el CV (`/cv/` y `/en/cv/`), los casos de estudio, `llms.txt` y
+`profile.json`. El esquema en `src/content/schema.ts` valida los datos: un dato mal formado
+rompe el build en vez de publicarse.
 
-- **CV en PDF:** copia el archivo a `public/cv/` y agrega `cvPdf: "/cv/<archivo>.pdf"`.
+- **CV en PDF:** se genera desde la página `/cv/`. Con `npm run dev` corriendo, ejecuta
+  `npm run cv:pdf`: imprime `/cv/` y `/en/cv/` con Edge o Chrome en `public/cv/`.
+  Vuelve a generarlo cada vez que cambies `profile.ts`.
+- **Casos de estudio:** un proyecto con `architecture` (y opcionalmente `decisions`) tiene
+  su página en `/proyectos/<slug>/` y `/en/projects/<slug>/`.
 - **Foto:** cópiala a `public/images/` y agrega `photo`.
 - **Capturas de proyectos:** cópialas a `public/images/` y agrega `image` en cada proyecto.
 - **Textos de la interfaz:** están en `src/i18n/ui.ts`.

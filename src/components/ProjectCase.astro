@@ -1,0 +1,63 @@
+---
+import { profile } from "../content/profile";
+import type { Locale } from "../content/schema";
+import { ui } from "../i18n/ui";
+import { projectPaths, routes } from "../i18n/routes";
+import Base from "../layouts/Base.astro";
+import SiteFooter from "./SiteFooter.astro";
+import SiteHeader from "./SiteHeader.astro";
+
+interface Props {
+  locale: Locale;
+  slug: string;
+}
+
+const { locale, slug } = Astro.props;
+const t = ui[locale];
+const l = (value: Record<Locale, string>) => value[locale];
+const cases = profile.projects.filter((project) => project.architecture);
+const index = cases.findIndex((project) => project.slug === slug);
+const project = cases[index];
+const next = cases[(index + 1) % cases.length];
+const paths = projectPaths(slug);
+---
+
+<Base locale={locale} paths={paths} title={l(project.title)} description={l(project.summary)}>
+  <SiteHeader locale={locale} paths={paths} />
+  <main id="main" class="container case-page">
+    <p><a class="back-link" href={`${routes.home[locale]}#proyectos`}>← {t.caseStudy.back}</a></p>
+    <p class="eyebrow">{project.kind === "professional" ? t.project.professional : t.project.personal}</p>
+    <h1 style={`view-transition-name: case-${project.slug}`}>{l(project.title)}</h1>
+    <p class="hero-summary">{l(project.summary)}</p>
+    <ul class="tags">{project.tech.map((tech) => <li>{tech}</li>)}</ul>
+
+    <dl class="case case-grid">
+      <div class="card"><dt>{t.project.challenge}</dt><dd>{l(project.challenge)}</dd></div>
+      <div class="card"><dt>{t.project.outcome}</dt><dd>{l(project.outcome)}</dd></div>
+      <div class="card"><dt>{t.project.role}</dt><dd>{l(project.role)}</dd></div>
+    </dl>
+
+    <section class="section" aria-labelledby="arch-title">
+      <h2 id="arch-title" class="section-title">{t.caseStudy.architecture}</h2>
+      <ol class="flow">
+        {project.architecture!.map((step) => <li class="reveal">{l(step)}</li>)}
+      </ol>
+    </section>
+
+    {project.decisions && (
+      <section class="section" aria-labelledby="dec-title">
+        <h2 id="dec-title" class="section-title">{t.caseStudy.decisions}</h2>
+        <ol class="steps">
+          {project.decisions.map((decision) => <li class="reveal"><p>{l(decision)}</p></li>)}
+        </ol>
+      </section>
+    )}
+
+    <p class="links case-footer">
+      {project.repo && <a href={project.repo} rel="noopener" target="_blank">{t.project.code} ↗</a>}
+      {!project.repo && !project.demo && <span class="muted">{t.project.privateCode}</span>}
+      {next.slug !== slug && <a class="button" href={projectPaths(next.slug)[locale]}>{t.caseStudy.next}: {l(next.title)} →</a>}
+    </p>
+  </main>
+  <SiteFooter locale={locale} />
+</Base>

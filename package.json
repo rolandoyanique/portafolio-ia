@@ -10,7 +10,8 @@
     "test": "vitest run",
     "db:migrate:local": "cf d1 migrations apply --local",
     "db:migrate:remote": "cf d1 migrations apply",
-    "deploy": "cf deploy"
+    "deploy": "cf deploy",
+    "cv:pdf": "node scripts/cv-pdf.mjs"
   },
   "dependencies": {
     "@astrojs/cloudflare": "^15.0.0",

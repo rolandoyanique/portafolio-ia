@@ -1,0 +1,145 @@
+---
+import { profile } from "../content/profile";
+import type { Locale } from "../content/schema";
+import { ui } from "../i18n/ui";
+import { routes } from "../i18n/routes";
+import { formatYearMonth, yearsSince } from "../lib/format";
+import Base from "../layouts/Base.astro";
+
+interface Props {
+  locale: Locale;
+}
+
+// CV imprimible (A4) generado del mismo profile.ts que el sitio. El PDF sale de esta página: npm run cv:pdf.
+const { locale } = Astro.props;
+const t = ui[locale];
+const c = t.cv;
+const l = (value: Record<Locale, string>) => value[locale];
+const years = yearsSince(profile.careerStart);
+const otherLocale: Locale = locale === "es" ? "en" : "es";
+const personal = profile.projects.filter((project) => project.kind === "personal");
+const period = (start: string, end: string | null) =>
+  `${formatYearMonth(start, locale)} – ${end ? formatYearMonth(end, locale) : t.present}`;
+const hours = (value?: number) => (value ? ` · ${value} h` : "");
+---
+
+<Base locale={locale} paths={routes.cv} title={c.title}>
+  <div class="cv-toolbar no-print">
+    <a href={routes.home[locale]}>← {c.back}</a>
+    <span class="cv-toolbar-actions">
+      <a href={routes.cv[otherLocale]} hreflang={otherLocale}>{t.langSwitch}</a>
+      {profile.cvPdf && <a class="button" href={profile.cvPdf[locale]} download>{c.download}</a>}
+      <button class="button button-primary" type="button" data-print>{c.print}</button>
+    </span>
+  </div>
+
+  <main id="main">
+    <article class="cv">
+      <header class="cv-header">
+        {profile.photo && <img src={profile.photo} alt={t.photoAlt} width="112" height="112" />}
+        <div>
+          <h1>{profile.name}</h1>
+          <p class="cv-title">{profile.roles.map((role) => l(role.title)).join(" · ")}</p>
+          <ul class="cv-contact">
+            <li>{l(profile.location)}</li>
+            <li><a href={`mailto:${profile.email}`}>{profile.email}</a></li>
+            <li><a href={profile.links.linkedin}>{profile.links.linkedin.replace(/^https:\/\/(www\.)?/, "").replace(/\/$/, "")}</a></li>
+            <li><a href={profile.links.github}>{profile.links.github.replace(/^https:\/\//, "")}</a></li>
+            <li>{l(profile.availability)}</li>
+          </ul>
+        </div>
+      </header>
+
+      <section>
+        <h2>{c.profile}</h2>
+        <p>
+          {l(profile.summary)}{" "}
+          {locale === "es"
+            ? `Más de ${years} años en desarrollo de software (desde 2014) y experiencia en sistemas desde 2010.`
+            : `${years}+ years in software development (since 2014) and IT experience since 2010.`}
+        </p>
+      </section>
+
+      <section>
+        <h2>{c.achievements}</h2>
+        <ul>
+          {profile.projects.filter((p) => p.kind === "professional").map((project) => <li><strong>{l(project.title)}:</strong> {l(project.outcome)}</li>)}
+          <li><strong>{c.certifications}:</strong> {profile.certifications.map((cert) => `${cert.name} (${cert.issuer}, ${cert.date.slice(0, 4)})`).join("; ")}.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>{c.experience}</h2>
+        {profile.experience.map((job) => (
+          <div class="cv-job">
+            <div class="cv-job-head">
+              <h3>{l(job.role)} · {job.company}</h3>
+              <span>{period(job.start, job.end)}</span>
+            </div>
+            {job.context && <p class="cv-muted">{l(job.context)}</p>}
+            {job.highlights.length > 0 && <ul>{job.highlights.map((highlight) => <li>{l(highlight)}</li>)}</ul>}
+            {job.tech.length > 0 && <p class="cv-tech">{job.tech.join(" · ")}</p>}
+          </div>
+        ))}
+      </section>
+
+      <div class="cv-columns">
+        <section>
+          <h2>{c.skills}</h2>
+          <dl class="cv-skills">
+            {profile.skills.map((skill) => (
+              <div><dt>{l(skill.group)}</dt><dd>{skill.items.join(", ")}</dd></div>
+            ))}
+          </dl>
+        </section>
+        <section>
+          <h2>{c.certifications}</h2>
+          <ul class="cv-plain">
+            {profile.certifications.map((cert) => (
+              <li><strong>{cert.name}</strong><span class="cv-muted">{cert.issuer} · {formatYearMonth(cert.date, locale)} · ID {cert.credentialId}</span></li>
+            ))}
+          </ul>
+          <h2>{c.education}</h2>
+          <ul class="cv-plain">
+            {profile.education.map((item) => (
+              <li><strong>{l(item.title)}</strong><span class="cv-muted">{item.institution} · {item.period} · {l(item.status)}</span></li>
+            ))}
+          </ul>
+          <h2>{c.languages}</h2>
+          <ul class="cv-plain">
+            {profile.languages.map((language) => <li>{l(language.name)}: <span class="cv-muted">{l(language.level)}</span></li>)}
+          </ul>
+        </section>
+      </div>
+
+      <section>
+        <h2>{c.projects}</h2>
+        <ul>
+          {personal.map((project) => (
+            <li><strong>{l(project.title)}:</strong> {l(project.outcome)} <span class="cv-muted">({project.tech.join(", ")})</span></li>
+          ))}
+        </ul>
+      </section>
+
+      <section>
+        <h2>{c.courses}</h2>
+        <div class="cv-courses">
+          {profile.training.map((group) => (
+            <div>
+              <h3>{l(group.category)}</h3>
+              <ul class="cv-plain">
+                {group.courses.map((course) => (
+                  <li>{course.name} <span class="cv-muted">· {course.issuer}, {course.year}{hours(course.hours)}</span></li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </section>
+    </article>
+  </main>
+</Base>
+
+<script>
+  document.querySelector("[data-print]")?.addEventListener("click", () => window.print());
+</script>

@@ -17,6 +17,23 @@ describe("profile", () => {
     expect([...starts].sort().reverse()).toEqual(starts);
   });
 
+  it("documenta arquitectura y decisiones en cada caso de estudio destacado", () => {
+    for (const project of profile.projects.filter((p) => p.featured)) {
+      expect(project.architecture?.length).toBeGreaterThan(1);
+      expect(project.decisions?.length).toBeGreaterThan(0);
+    }
+  });
+
+  it("agrupa los cursos con ids únicos e incluye la formación en IA", () => {
+    const ids = profile.training.map((group) => group.id);
+    expect(new Set(ids).size).toBe(ids.length);
+    expect(profile.training.find((group) => group.id === "ai")?.courses.length).toBeGreaterThan(0);
+  });
+
+  it("cierra EsApp en diciembre de 2026", () => {
+    expect(profile.experience.find((job) => job.company === "EsApp")?.end).toBe("2026-12");
+  });
+
   it("usa el cargo oficial de Daza Software y su fecha de fin certificada", () => {
     const daza = profile.experience.find((job) => job.company.startsWith("Daza"));
     expect(daza?.role.es).toBe("Analista y Programador Senior");
@@ -45,6 +62,7 @@ describe("profileToMarkdown", () => {
       expect(text).toContain("102100473MYSQLIMPOCA");
       expect(text).toContain(profile.email);
       expect(text).toContain("12+");
+      expect(text).toContain("Claude Code: Guía completa");
     }
   });
 });

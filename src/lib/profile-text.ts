@@ -42,6 +42,7 @@ export function profileToMarkdown(profile: Profile, locale: Locale, now = new Da
       `${t(project.summary)} ${t(project.challenge)} ${t(project.outcome)}`,
       `- ${es ? "Rol" : "Role"}: ${t(project.role)}`,
       `- Stack: ${project.tech.join(", ")}`,
+      ...(project.decisions ?? []).map((decision) => `- ${t(decision)}`),
       ...(project.repo ? [`- ${es ? "Código" : "Code"}: ${project.repo}`] : []),
       ""
     ]),
@@ -54,8 +55,11 @@ export function profileToMarkdown(profile: Profile, locale: Locale, now = new Da
     `## ${es ? "Certificaciones" : "Certifications"}`,
     ...profile.certifications.map((cert) => `- ${cert.name} (${cert.issuer}, ${cert.date}, ID ${cert.credentialId})`),
     "",
-    `## ${es ? "Formación en IA" : "AI training"}`,
-    ...profile.aiTraining.map((course) => `- ${course.name} (${course.issuer}, ${course.year}${course.hours ? `, ${course.hours} h` : ""})`),
+    `## ${es ? "Cursos" : "Courses"}`,
+    ...profile.training.flatMap((group) => [
+      `### ${t(group.category)}`,
+      ...group.courses.map((course) => `- ${course.name} (${course.issuer}, ${course.year}${course.hours ? `, ${course.hours} h` : ""})`)
+    ]),
     "",
     `## ${es ? "Formación académica" : "Education"}`,
     ...profile.education.map((item) => `- ${t(item.title)}, ${item.institution} (${item.period}): ${t(item.status)}`),

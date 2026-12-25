@@ -5,15 +5,23 @@ import "../styles/global.css";
 import { profile } from "../content/profile";
 import type { Locale } from "../content/schema";
 import { ui } from "../i18n/ui";
+import { routes, type LocalizedPaths } from "../i18n/routes";
 
 interface Props {
   locale: Locale;
+  /** Rutas de esta página en cada idioma: canonical, hreflang y cambio de idioma. */
+  paths?: LocalizedPaths;
+  title?: string;
+  description?: string;
 }
 
-const { locale } = Astro.props;
+const { locale, paths = routes.home, title, description } = Astro.props;
 const t = ui[locale];
-const canonical = new URL(locale === "es" ? "/" : "/en/", Astro.site);
-const alternates = { es: new URL("/", Astro.site), en: new URL("/en/", Astro.site) };
+const pageTitle = title ? `${title} · ${profile.shortName}` : t.htmlTitle;
+const pageDescription = description ?? t.description;
+const canonical = new URL(paths[locale], Astro.site);
+const alternates = { es: new URL(paths.es, Astro.site), en: new URL(paths.en, Astro.site) };
+const image = profile.photo ? new URL(profile.photo, Astro.site) : undefined;
 
 const personJsonLd = {
   "@context": "https://schema.org",
@@ -21,7 +29,8 @@ const personJsonLd = {
   name: profile.name,
   jobTitle: profile.roles[0].title[locale],
   email: `mailto:${profile.email}`,
-  url: canonical.href,
+  url: new URL(routes.home[locale], Astro.site).href,
+  image: image?.href,
   address: { "@type": "PostalAddress", addressLocality: "La Paz", addressCountry: "BO" },
   sameAs: [profile.links.github, profile.links.linkedin],
   knowsAbout: profile.skills.flatMap((skill) => skill.items),
@@ -38,8 +47,8 @@ const personJsonLd = {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{t.htmlTitle}</title>
-    <meta name="description" content={t.description} />
+    <title>{pageTitle}</title>
+    <meta name="description" content={pageDescription} />
     <link rel="canonical" href={canonical} />
     <link rel="alternate" hreflang="es" href={alternates.es} />
     <link rel="alternate" hreflang="en" href={alternates.en} />
@@ -47,10 +56,11 @@ const personJsonLd = {
     <link rel="alternate" type="text/markdown" title="llms.txt" href="/llms.txt" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <meta property="og:type" content="profile" />
-    <meta property="og:title" content={t.htmlTitle} />
-    <meta property="og:description" content={t.description} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={pageDescription} />
     <meta property="og:url" content={canonical} />
     <meta property="og:locale" content={locale === "es" ? "es_BO" : "en_US"} />
+    {image && <meta property="og:image" content={image} />}
     <meta name="twitter:card" content="summary" />
     <meta name="color-scheme" content="dark light" />
     <script is:inline>

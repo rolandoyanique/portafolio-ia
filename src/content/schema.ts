@@ -14,8 +14,10 @@ export const profileSchema = z.object({
   location: text,
   email: z.string().email(),
   links: z.object({ github: z.string().url(), linkedin: z.string().url() }),
-  cvPdf: z.string().startsWith("/").optional(),
+  cvPdf: z.object({ es: z.string().startsWith("/"), en: z.string().startsWith("/") }).optional(),
   photo: z.string().startsWith("/").optional(),
+  headline: text,
+  sectors: z.array(text),
   careerStart: yearMonth,
   availability: text,
   roles: z.array(z.object({ title: text, evidence: text })).min(1),
@@ -36,7 +38,10 @@ export const profileSchema = z.object({
       tech: z.array(z.string()).min(1),
       repo: z.string().url().optional(),
       demo: z.string().url().optional(),
-      image: z.string().startsWith("/").optional()
+      image: z.string().startsWith("/").optional(),
+      // Caso de estudio (solo destacados): flujo de arquitectura y decisiones, con datos verificables.
+      architecture: z.array(text).optional(),
+      decisions: z.array(text).optional()
     })
   ),
   experience: z.array(
@@ -54,8 +59,14 @@ export const profileSchema = z.object({
   certifications: z.array(
     z.object({ name: z.string(), issuer: z.string(), date: z.string(), credentialId: z.string() })
   ),
-  aiTraining: z.array(
-    z.object({ name: z.string(), issuer: z.string(), year: z.number().int(), hours: z.number().optional() })
+  training: z.array(
+    z.object({
+      id: z.string(),
+      category: text,
+      courses: z.array(
+        z.object({ name: z.string(), issuer: z.string(), year: z.number().int(), hours: z.number().optional() })
+      )
+    })
   ),
   learning: z.array(text),
   languages: z.array(z.object({ name: text, level: text })),

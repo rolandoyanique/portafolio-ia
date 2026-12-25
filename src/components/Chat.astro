@@ -98,5 +98,14 @@ const t = ui[locale].chat;
         button.textContent = labels.labelSend!;
       }
     });
+
+    // Preguntas rápidas del hero: llevan al chat y la envían.
+    document.addEventListener("click", (event) => {
+      const chip = (event.target as Element).closest<HTMLElement>("[data-ask]");
+      if (!chip || button.disabled) return;
+      const input = form.elements.namedItem("question") as HTMLInputElement;
+      input.value = chip.dataset.ask!;
+      form.requestSubmit();
+    });
   }
 </script>

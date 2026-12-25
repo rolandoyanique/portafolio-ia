@@ -1,0 +1,7 @@
+---
+import ProjectCase from "../../components/ProjectCase.astro";
+import { caseStaticPaths } from "../../lib/case-paths";
+export const getStaticPaths = caseStaticPaths;
+---
+
+<ProjectCase locale="es" slug={Astro.params.slug!} />

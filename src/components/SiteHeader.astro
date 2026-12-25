@@ -1,0 +1,124 @@
+---
+import { profile } from "../content/profile";
+import type { Locale } from "../content/schema";
+import { ui } from "../i18n/ui";
+import { projectPaths, routes, type LocalizedPaths } from "../i18n/routes";
+
+interface Props {
+  locale: Locale;
+  /** Rutas equivalentes de la página actual, para el cambio de idioma. */
+  paths: LocalizedPaths;
+}
+
+const { locale, paths } = Astro.props;
+const t = ui[locale];
+const otherLocale: Locale = locale === "es" ? "en" : "es";
+const home = routes.home[locale];
+const sections = [
+  { href: `${home}#proyectos`, label: t.nav.work },
+  { href: `${home}#ia`, label: t.nav.ai },
+  { href: `${home}#experiencia`, label: t.nav.experience },
+  { href: `${home}#contacto`, label: t.nav.contact }
+];
+const cases = profile.projects.filter((project) => project.architecture);
+---
+
+<header class="site-header">
+  <div class="container header-row">
+    <a class="brand" href={home}>{profile.shortName}</a>
+    <nav aria-label={locale === "es" ? "Principal" : "Main"}>
+      {sections.map((item) => <a href={item.href}>{item.label}</a>)}
+      <a href={routes.cv[locale]}>{t.nav.cv}</a>
+    </nav>
+    <div class="header-tools">
+      <button class="palette-trigger" type="button" data-palette-open aria-label={t.palette.open} aria-keyshortcuts="Control+K Meta+K">
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="m21 21-4.3-4.3M10.5 18a7.5 7.5 0 1 1 0-15 7.5 7.5 0 0 1 0 15Z" /></svg>
+        <kbd>Ctrl K</kbd>
+      </button>
+      <a class="tool-link" href={paths[otherLocale]} hreflang={otherLocale}>{t.langSwitch}</a>
+      <button class="icon-button" type="button" data-theme-toggle aria-label={t.themeToggle}>
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 3a9 9 0 1 0 9 9A7 7 0 0 1 12 3Z" /></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<dialog class="palette" data-palette aria-label={t.palette.open}>
+  <div class="palette-body">
+  <input type="search" data-palette-input placeholder={t.palette.placeholder} aria-label={t.palette.placeholder} autocomplete="off" />
+  <div class="palette-list" data-palette-list>
+    <p class="palette-group">{t.palette.sections}</p>
+    {sections.map((item) => <a class="palette-item" href={item.href} data-palette-item>{item.label}</a>)}
+    <a class="palette-item" href={routes.cv[locale]} data-palette-item>{t.ctaCvWeb}</a>
+    <p class="palette-group">{t.palette.projects}</p>
+    {cases.map((project) => <a class="palette-item" href={projectPaths(project.slug)[locale]} data-palette-item>{project.title[locale]}</a>)}
+    <p class="palette-group">{t.palette.actions}</p>
+    <button class="palette-item" type="button" data-palette-item data-theme-toggle>{t.palette.theme}</button>
+    <a class="palette-item" href={paths[otherLocale]} hreflang={otherLocale} data-palette-item>{t.langSwitch}</a>
+    <a class="palette-item" href={`mailto:${profile.email}`} data-palette-item>{t.palette.email}</a>
+    <a class="palette-item" href={profile.links.linkedin} rel="noopener" target="_blank" data-palette-item>LinkedIn ↗</a>
+    <a class="palette-item" href={profile.links.github} rel="noopener" target="_blank" data-palette-item>GitHub ↗</a>
+  </div>
+  <p class="palette-empty muted small" data-palette-empty hidden>{t.palette.empty}</p>
+  </div>
+</dialog>
+
+<script>
+  document.addEventListener("click", (event) => {
+    if (!(event.target as Element).closest("[data-theme-toggle]")) return;
+    const next = document.documentElement.dataset.theme === "light" ? "dark" : "light";
+    document.documentElement.dataset.theme = next;
+    localStorage.setItem("theme", next);
+  });
+
+  const dialog = document.querySelector<HTMLDialogElement>("[data-palette]")!;
+  const input = dialog.querySelector<HTMLInputElement>("[data-palette-input]")!;
+  const items = [...dialog.querySelectorAll<HTMLElement>("[data-palette-item]")];
+  const empty = dialog.querySelector<HTMLElement>("[data-palette-empty]")!;
+  const normalize = (value: string) => value.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase();
+  const visible = () => items.filter((item) => !item.hidden);
+
+  const open = () => {
+    input.value = "";
+    filter();
+    dialog.showModal();
+    input.focus();
+  };
+
+  const filter = () => {
+    const query = normalize(input.value.trim());
+    for (const item of items) item.hidden = !normalize(item.textContent ?? "").includes(query);
+    for (const group of dialog.querySelectorAll<HTMLElement>(".palette-group")) group.hidden = query !== "";
+    empty.hidden = visible().length > 0;
+  };
+
+  document.querySelector("[data-palette-open]")?.addEventListener("click", open);
+  document.addEventListener("keydown", (event) => {
+    if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
+      event.preventDefault();
+      dialog.open ? dialog.close() : open();
+    }
+  });
+  input.addEventListener("input", filter);
+
+  dialog.addEventListener("keydown", (event) => {
+    if (event.key !== "ArrowDown" && event.key !== "ArrowUp" && event.key !== "Enter") return;
+    const list = visible();
+    if (event.key === "Enter") {
+      if (document.activeElement === input && list[0]) {
+        event.preventDefault();
+        list[0].click();
+      }
+      return;
+    }
+    event.preventDefault();
+    const index = list.indexOf(document.activeElement as HTMLElement);
+    const next = event.key === "ArrowDown" ? Math.min(index + 1, list.length - 1) : index - 1;
+    (next < 0 ? input : list[next])?.focus();
+  });
+
+  // Cerrar al elegir: los enlaces a #sección navegan dentro de la misma página.
+  dialog.addEventListener("click", (event) => {
+    if (event.target === dialog || (event.target as Element).closest("[data-palette-item]")) dialog.close();
+  });
+</script>

@@ -15,6 +15,18 @@ export const profile = profileSchema.parse({
   },
   careerStart: "2014-02",
   availability: { es: "Disponible de inmediato", en: "Available immediately" },
+  photo: "/images/rolando-yanique.jpg",
+  cvPdf: { es: "/cv/rolando-yanique-cv-es.pdf", en: "/cv/rolando-yanique-cv-en.pdf" },
+  headline: {
+    es: "Construyo sistemas bancarios y de datos confiables, y los entrego más rápido con IA.",
+    en: "I build reliable banking and data systems, and ship them faster with AI."
+  },
+  sectors: [
+    { es: "Banca", en: "Banking" },
+    { es: "Bolsa de valores", en: "Securities" },
+    { es: "Fideicomisos", en: "Trust funds" },
+    { es: "Gobierno", en: "Government" }
+  ],
   roles: [
     {
       title: { es: "Full Stack Engineer · Desarrollo potenciado con IA", en: "Full Stack Engineer · AI-Augmented Development" },
@@ -73,10 +85,11 @@ export const profile = profileSchema.parse({
   skills: [
     { group: { es: "Frontend", en: "Frontend" }, items: ["Angular", "Vue 3 / Nuxt 4", "React", "TypeScript", "PrimeVue", "Angular Material", "SCSS"] },
     { group: { es: "Backend", en: "Backend" }, items: ["Java / Spring Boot", ".NET / C#", "Node.js", "Python / FastAPI", "PHP", "APIs REST"] },
-    { group: { es: "Datos", en: "Data" }, items: ["Oracle 19c / PL/SQL", "Oracle APEX", "PostgreSQL / PL/pgSQL", "SQL Server", "MySQL", "MongoDB"] },
+    { group: { es: "Datos", en: "Data" }, items: ["Oracle 19c / PL/SQL", "Oracle APEX", "PostgreSQL / PL/pgSQL", "SQL Server", "MySQL", "MongoDB", "JasperReports"] },
     { group: { es: "IA", en: "AI" }, items: ["Claude Code", "OpenCode", "Ingeniería de prompts", "Gemini API", "OCI AI"] },
-    { group: { es: "DevOps", en: "DevOps" }, items: ["Docker", "Jenkins", "CI/CD", "Git / GitHub", "Cloudflare", "Kubernetes (básico)"] },
-    { group: { es: "Móvil", en: "Mobile" }, items: ["Kotlin", "Jetpack Compose", "Flutter"] }
+    { group: { es: "DevOps", en: "DevOps" }, items: ["Docker", "Jenkins", "CI/CD", "Git / GitHub", "Cloudflare", "Kubernetes (básico)", "SCRUM"] },
+    { group: { es: "Móvil", en: "Mobile" }, items: ["Kotlin", "Jetpack Compose", "Flutter"] },
+    { group: { es: "Seguridad y sistemas", en: "Security and systems" }, items: ["Hacking ético", "NIST CSF", "Linux", "Redes IP", "Virtualización"] }
   ],
   projects: [
     {
@@ -97,7 +110,18 @@ export const profile = profileSchema.parse({
         en: "Modeled and built on Oracle APEX 19c with mirrored servers and load balancing."
       },
       role: { es: "Modelado de datos, desarrollo y DBA", en: "Data modeling, development and DBA" },
-      tech: ["Oracle 19c", "Oracle APEX 19c", "PL/SQL"]
+      tech: ["Oracle 19c", "Oracle APEX 19c", "PL/SQL"],
+      architecture: [
+        { es: "Usuarios internos del banco", en: "Internal bank users" },
+        { es: "Balanceador de carga", en: "Load balancer" },
+        { es: "Oracle APEX 19c en servidores espejo", en: "Oracle APEX 19c on mirrored servers" },
+        { es: "Oracle Database 19c", en: "Oracle Database 19c" }
+      ],
+      decisions: [
+        { es: "Servidores espejo con balance de carga: la caída de un nodo no detiene la operación.", en: "Mirrored servers behind a load balancer: losing one node does not stop operations." },
+        { es: "Modelo de datos diseñado primero, antes de las pantallas, para proteger la integridad financiera.", en: "Data model designed first, before the screens, to protect financial integrity." },
+        { es: "Oracle APEX sobre la misma base para entregar pantallas transaccionales con menos capas.", en: "Oracle APEX on the same database to deliver transactional screens with fewer layers." }
+      ]
     },
     {
       slug: "reportes-migracion",
@@ -117,7 +141,18 @@ export const profile = profileSchema.parse({
         en: "Optimized queries: reports 40% faster, with defined backup and recovery."
       },
       role: { es: "Encargado de base de datos", en: "Database lead" },
-      tech: ["PostgreSQL", "Oracle", "PL/pgSQL", "Python", "Vue.js"]
+      tech: ["PostgreSQL", "Oracle", "PL/pgSQL", "Python", "Vue.js"],
+      architecture: [
+        { es: "Apps web y de escritorio (Vue, Python, Flutter)", en: "Web and desktop apps (Vue, Python, Flutter)" },
+        { es: "PostgreSQL 9–12 y Oracle", en: "PostgreSQL 9–12 and Oracle" },
+        { es: "Consultas optimizadas y scripts PL/pgSQL", en: "Tuned queries and PL/pgSQL scripts" },
+        { es: "Reportes estadísticos", en: "Statistical reports" }
+      ],
+      decisions: [
+        { es: "Optimizar las consultas de reportes en la base, donde estaba el cuello de botella: 40% más rápidos.", en: "Tune report queries in the database, where the bottleneck was: 40% faster." },
+        { es: "Estrategia de respaldo y recuperación para garantizar la continuidad operativa.", en: "Backup and recovery strategy to guarantee business continuity." },
+        { es: "Roles y permisos por esquema, y tareas repetitivas automatizadas con SQL y PL/pgSQL.", en: "Per-schema roles and permissions, with repetitive tasks automated in SQL and PL/pgSQL." }
+      ]
     },
     {
       slug: "modulos-bancarios-bdp",
@@ -137,7 +172,18 @@ export const profile = profileSchema.parse({
         en: "Lazy loading plus backend and SQL tuning: 30% faster load times."
       },
       role: { es: "Full Stack y DBA (PostgreSQL 16)", en: "Full stack and DBA (PostgreSQL 16)" },
-      tech: ["Angular 14", "Spring Boot", "Java 11", "PostgreSQL 16", "Jenkins"]
+      tech: ["Angular 14", "Spring Boot", "Java 11", "PostgreSQL 16", "Jenkins"],
+      architecture: [
+        { es: "Angular 14 con lazy loading", en: "Angular 14 with lazy loading" },
+        { es: "API Spring Boot (Java 11)", en: "Spring Boot API (Java 11)" },
+        { es: "PostgreSQL 16 y Oracle 19c", en: "PostgreSQL 16 and Oracle 19c" },
+        { es: "CI/CD con Docker y Jenkins", en: "CI/CD with Docker and Jenkins" }
+      ],
+      decisions: [
+        { es: "Carga diferida de módulos en Angular para reducir el peso inicial.", en: "Lazy-loaded Angular modules to cut the initial payload." },
+        { es: "Optimización de consultas SQL y procesos backend junto con el frontend: 30% menos tiempo de carga.", en: "SQL and backend tuning alongside the frontend: 30% faster load times." },
+        { es: "Entregas en sprints SCRUM con integración continua.", en: "Delivered in SCRUM sprints with continuous integration." }
+      ]
     },
     {
       slug: "portafolio-ia",
@@ -158,6 +204,18 @@ export const profile = profileSchema.parse({
       },
       role: { es: "Diseño, desarrollo y despliegue", en: "Design, development and deployment" },
       tech: ["Astro", "TypeScript", "Cloudflare Workers", "D1", "Gemini API"],
+      architecture: [
+        { es: "Páginas estáticas Astro (ES/EN)", en: "Static Astro pages (ES/EN)" },
+        { es: "Cloudflare Worker: /api/chat y /api/contact", en: "Cloudflare Worker: /api/chat and /api/contact" },
+        { es: "D1: mensajes y límites por IP", en: "D1: messages and per-IP limits" },
+        { es: "Gemini API con el perfil como contexto", en: "Gemini API with the profile as context" }
+      ],
+      decisions: [
+        { es: "La clave del LLM vive solo en el servidor; el navegador nunca la ve.", en: "The LLM key lives only on the server; the browser never sees it." },
+        { es: "Límites por IP y diarios en D1 para mantener el costo en cero, con FAQ de respaldo.", en: "Per-IP and daily limits in D1 keep the cost at zero, with an FAQ fallback." },
+        { es: "Un solo archivo de contenido alimenta el sitio, el chat, el CV y llms.txt.", en: "One content file feeds the site, the chat, the CV and llms.txt." },
+        { es: "Desarrollado con Claude Code: especificación, pruebas y revisión humana en cada cambio.", en: "Built with Claude Code: spec, tests and human review on every change." }
+      ],
       repo: "https://github.com/rolandoyanique"
     },
     {
@@ -235,6 +293,7 @@ export const profile = profileSchema.parse({
         { es: "Módulo de clientes jurídicos del core bancario con .NET y SQL Server.", en: "Corporate-clients module of the core banking system with .NET and SQL Server." },
         { es: "Frontend con Nuxt 4 y PrimeVue, e integración con los endpoints.", en: "Frontend with Nuxt 4 and PrimeVue, integrated with the endpoints." },
         { es: "Migración de datos heredados con integridad y consistencia.", en: "Legacy data migration with integrity and consistency." },
+        { es: "Optimización de consultas SQL para reportes y procesos críticos.", en: "SQL query tuning for reports and critical processes." },
         { es: "Desarrollo asistido con Claude Code y OpenCode.", en: "AI-assisted development with Claude Code and OpenCode." }
       ],
       tech: ["Nuxt 4", "PrimeVue", "TypeScript", ".NET", "ASP.NET Web Forms", "SQL Server", "Claude Code"]
@@ -260,9 +319,11 @@ export const profile = profileSchema.parse({
       highlights: [
         { es: "Administración de PostgreSQL 9–12 y Oracle; respaldo y recuperación.", en: "PostgreSQL 9–12 and Oracle administration; backup and recovery." },
         { es: "Reportes estadísticos 40% más rápidos.", en: "Statistical reports 40% faster." },
-        { es: "Apps web y de escritorio para seguimiento migratorio (Vue, Python, Flutter).", en: "Web and desktop apps for immigration tracking (Vue, Python, Flutter)." }
+        { es: "Esquemas, usuarios, roles y permisos; automatización con SQL y PL/pgSQL.", en: "Schemas, users, roles and permissions; automation with SQL and PL/pgSQL." },
+        { es: "Apps web y de escritorio para seguimiento migratorio (Vue, Python, Flutter).", en: "Web and desktop apps for immigration tracking (Vue, Python, Flutter)." },
+        { es: "Integración con Firestore y soporte de pods en Kubernetes (básico).", en: "Firestore integration and basic Kubernetes pod support." }
       ],
-      tech: ["PostgreSQL", "Oracle", "Python", "Vue.js", "Flutter", "Firestore", "Docker"]
+      tech: ["PostgreSQL", "Oracle", "Python", "Vue.js", "Flutter", "Firestore", "Docker", "Kubernetes"]
     },
     {
       company: "Freelance",
@@ -281,18 +342,49 @@ export const profile = profileSchema.parse({
       highlights: [
         { es: "Aplicaciones web bursátiles para bancos, de punta a punta.", en: "End-to-end securities web applications for banks." },
         { es: "Oracle 9i–12c: procedimientos, funciones y triggers en PL/SQL.", en: "Oracle 9i–12c: PL/SQL procedures, functions and triggers." },
-        { es: "Reportes con JasperReports e integración de APIs REST financieras.", en: "JasperReports reporting and financial REST API integration." }
+        { es: "Reportes con JasperReports e integración de APIs REST financieras.", en: "JasperReports reporting and financial REST API integration." },
+        { es: "Ciclo completo: análisis, modelado de datos, desarrollo, pruebas y soporte.", en: "Full lifecycle: analysis, data modeling, development, testing and support." }
       ],
       tech: ["Oracle", "PL/SQL", "PHP", "JavaScript", "jQuery", "JasperReports"]
     },
     {
-      company: "Global Recyclers · Acterna · FNDR",
-      role: { es: "Sistemas e infraestructura (inicios)", en: "IT systems and infrastructure (early career)" },
-      start: "2010-08",
+      company: "Acterna Comunicaciones Ltda.",
+      role: { es: "Técnico Instalador", en: "Field Installation Technician" },
+      start: "2012-11",
       end: "2013-03",
+      highlights: [],
+      tech: []
+    },
+    {
+      company: "Global Recyclers SRL",
+      role: { es: "Encargado de Sistemas", en: "IT Lead" },
+      start: "2011-05",
+      end: "2012-10",
       highlights: [
-        { es: "Encargado de sistemas, técnico instalador y pasantía en el Departamento de Sistemas del FNDR.", en: "IT lead, field technician and internship at FNDR's IT department." }
+        { es: "Responsable de los sistemas informáticos de la empresa.", en: "Responsible for the company's IT systems." }
       ],
+      tech: []
+    },
+    {
+      company: "Fondo Nacional de Desarrollo Regional (FNDR)",
+      context: { es: "Pasantía · Departamento de Sistemas", en: "Internship · IT Department" },
+      role: { es: "Pasante de sistemas", en: "IT Intern" },
+      start: "2010-08",
+      end: "2010-11",
+      highlights: [
+        { es: "Implantó el inventario de hardware y software de servidores y estaciones.", en: "Rolled out hardware and software inventory for servers and workstations." },
+        { es: "Mejoró el sistema de documentación y archivo MultiDoc 2.0.", en: "Improved the MultiDoc 2.0 document and archive system." },
+        { es: "Prototipo del Sistema de Control y Asignación de Sistemas.", en: "Prototyped the Systems Control and Assignment System." }
+      ],
+      tech: []
+    },
+    {
+      company: "E.I.S. \"Pedro Domingo Murillo\"",
+      context: { es: "Gestión I/2009 · ad honorem", en: "First term 2009 · volunteer" },
+      role: { es: "Auxiliar de docencia, Informática III", en: "Teaching Assistant, Computing III" },
+      start: "2009-02",
+      end: "2009-07",
+      highlights: [],
       tech: []
     }
   ],
@@ -308,17 +400,103 @@ export const profile = profileSchema.parse({
       institution: "Universidad Tecnológica Boliviana",
       period: "2014–2019",
       status: { es: "Egresado", en: "Coursework completed" }
+    },
+    {
+      title: { es: "Bachiller en Humanidades", en: "High School Diploma (Humanities)" },
+      institution: "Universidad Mayor de San Andrés (diploma)",
+      period: "2007",
+      status: { es: "Concluido", en: "Completed" }
     }
   ],
   certifications: [
     { name: "OCI 2025 Certified AI Foundations Associate", issuer: "Oracle", date: "2025-08", credentialId: "102100473OCI25AICFA" },
     { name: "MySQL Implementation Certified Associate", issuer: "Oracle", date: "2025-07", credentialId: "102100473MYSQLIMPOCA" }
   ],
-  aiTraining: [
-    { name: "Claude Code: Guía completa para desarrolladores", issuer: "DevTalles · Udemy", year: 2026, hours: 19 },
-    { name: "Ingeniería de prompts: Para la vida real", issuer: "DevTalles · Udemy", year: 2026, hours: 2.5 },
-    { name: "Desarrollo con IA", issuer: "BIG school", year: 2026, hours: 4 },
-    { name: "Desarrollo con IA", issuer: "BIG school", year: 2025, hours: 6 }
+  // Cursos con constancia en la carpeta de certificados. Se omiten los no técnicos (dibujo, YouTube, deporte).
+  training: [
+    {
+      id: "ai",
+      category: { es: "Inteligencia artificial", en: "Artificial intelligence" },
+      courses: [
+        { name: "Claude Code: Guía completa para desarrolladores", issuer: "DevTalles · Udemy", year: 2026, hours: 19 },
+        { name: "Ingeniería de prompts: Para la vida real", issuer: "DevTalles · Udemy", year: 2026, hours: 2.5 },
+        { name: "Iniciación al Desarrollo con IA", issuer: "BIG school", year: 2026, hours: 4 },
+        { name: "Desarrollo con IA", issuer: "BIG school", year: 2025, hours: 6 },
+        { name: "De 0 a 100 con Machine Learning y AI", issuer: "Workana", year: 2025 }
+      ]
+    },
+    {
+      id: "frontend",
+      category: { es: "Frontend", en: "Frontend" },
+      courses: [
+        { name: "Angular 14: La Guía Completa + 15 Proyectos", issuer: "Udemy", year: 2026, hours: 17 },
+        { name: "React esencial", issuer: "LinkedIn Learning", year: 2026, hours: 3.5 },
+        { name: "Domina TypeScript", issuer: "LinkedIn Learning", year: 2026, hours: 1.5 },
+        { name: "Universidad HTML", issuer: "Udemy", year: 2024, hours: 6.5 },
+        { name: "Universidad Angular: de cero a experto", issuer: "Udemy", year: 2023, hours: 17.5 },
+        { name: "Vue JS 2 y 3: aplicaciones web modernas", issuer: "Udemy", year: 2021, hours: 14 },
+        { name: "TypeScript de 0 a 100", issuer: "Udemy", year: 2021, hours: 3.5 },
+        { name: "AngularJS (seminario taller)", issuer: "ICEI S.R.L.", year: 2016, hours: 10 }
+      ]
+    },
+    {
+      id: "data",
+      category: { es: "Bases de datos", en: "Databases" },
+      courses: [
+        { name: "Oracle Database 11g: Lenguaje SQL (DBA1)", issuer: "Oracle University · STC", year: 2015, hours: 72 },
+        { name: "MongoDB: de cero a experto", issuer: "Udemy", year: 2021, hours: 7.5 }
+      ]
+    },
+    {
+      id: "devops-mobile",
+      category: { es: "DevOps y móvil", en: "DevOps and mobile" },
+      courses: [
+        { name: "Curso Profesional de Docker", issuer: "Código Facilito", year: 2025, hours: 3.5 },
+        { name: "Aplicaciones Android con Kotlin", issuer: "Netzun", year: 2026, hours: 4 },
+        { name: "Kotlin: Básico - Intermedio", issuer: "Netzun", year: 2024, hours: 5 }
+      ]
+    },
+    {
+      id: "security",
+      category: { es: "Ciberseguridad y sistemas", en: "Security and systems" },
+      courses: [
+        { name: "Hacking Ético: de 0 a hackear aplicaciones", issuer: "BIG school", year: 2026, hours: 6 },
+        { name: "Programa de ciberseguridad con NIST CSF", issuer: "Seguridad Cero", year: 2021, hours: 4 },
+        { name: "Fundamentos de Ethical Hacking", issuer: "Seguridad Cero", year: 2021, hours: 4 },
+        { name: "Termux: hacking ético y pentesting", issuer: "itoo", year: 2021, hours: 2 },
+        { name: "Ruta de hacking ético: pentesting, Nmap/Shodan, Android, ingeniería social", issuer: "ArtistCode", year: 2021 },
+        { name: "GNU/Linux y laboratorio virtual", issuer: "ArtistCode", year: 2021 },
+        { name: "Ciclo de software libre: redes IP, Linux, desarrollo web", issuer: "E.I.S. Pedro Domingo Murillo", year: 2009 }
+      ]
+    },
+    {
+      id: "public",
+      category: { es: "Gestión pública", en: "Public administration (Bolivia)" },
+      courses: [
+        { name: "Responsabilidad por la Función Pública", issuer: "CENCAP", year: 2023, hours: 10 },
+        { name: "Ley N° 1178 (competencia básica, 84 pts)", issuer: "CENCAP", year: 2023, hours: 10 },
+        { name: "Ley N° 1178: Sistema de Administración y Control Gubernamental", issuer: "Curso virtual", year: 2022, hours: 20 },
+        { name: "Políticas Públicas", issuer: "Curso virtual", year: 2022, hours: 14 }
+      ]
+    },
+    {
+      id: "business",
+      category: { es: "Negocios y habilidades", en: "Business and soft skills" },
+      courses: [
+        { name: "Neuromarketing", issuer: "UTB Internacional", year: 2016, hours: 16 },
+        { name: "Gestión Estratégica de Costos", issuer: "UTB Internacional", year: 2015, hours: 8 },
+        { name: "Manejo y Normas del Mercado de Valores", issuer: "UTB Internacional", year: 2014, hours: 12 },
+        { name: "Parámetros competitivos del futuro profesional", issuer: "Gruppo AVANTI", year: 2009, hours: 60 }
+      ]
+    },
+    {
+      id: "languages",
+      category: { es: "Idiomas", en: "Languages" },
+      courses: [
+        { name: "Inglés Básico, módulos 1 a 3", issuer: "Fundación INFOCAL", year: 2011, hours: 160 },
+        { name: "Aymara I y Quechua I", issuer: "Universidad Tomás Frías · CEUB", year: 2015, hours: 85 }
+      ]
+    }
   ],
   learning: [
     { es: "Agentes de IA y MCP", en: "AI agents and MCP" },
@@ -327,7 +505,8 @@ export const profile = profileSchema.parse({
   ],
   languages: [
     { name: { es: "Español", en: "Spanish" }, level: { es: "Nativo", en: "Native" } },
-    { name: { es: "Inglés", en: "English" }, level: { es: "Básico-intermedio (A2)", en: "Elementary (A2)" } }
+    { name: { es: "Inglés", en: "English" }, level: { es: "Básico-intermedio (A2)", en: "Elementary (A2)" } },
+    { name: { es: "Aymara y Quechua", en: "Aymara and Quechua" }, level: { es: "Nivel I", en: "Level I" } }
   ],
   faq: [
     {
