@@ -9,6 +9,7 @@ export const profile = profileSchema.parse({
   shortName: "Rolando Yanique",
   location: { es: "La Paz / El Alto, Bolivia", en: "La Paz / El Alto, Bolivia" },
   email: "rolandoyanique@gmail.com",
+  phone: "+591 73008443",
   links: {
     github: "https://github.com/rolandoyanique",
     linkedin: "https://www.linkedin.com/in/rolandoyanique/"

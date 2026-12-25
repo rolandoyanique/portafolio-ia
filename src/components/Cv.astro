@@ -43,6 +43,7 @@ const hours = (value?: number) => (value ? ` · ${value} h` : "");
           <ul class="cv-contact">
             <li>{l(profile.location)}</li>
             <li><a href={`mailto:${profile.email}`}>{profile.email}</a></li>
+            {profile.phone && <li><a href={`tel:${profile.phone.replace(/\s/g, "")}`}>{profile.phone}</a></li>}
             <li><a href={profile.links.linkedin}>{profile.links.linkedin.replace(/^https:\/\/(www\.)?/, "").replace(/\/$/, "")}</a></li>
             <li><a href={profile.links.github}>{profile.links.github.replace(/^https:\/\//, "")}</a></li>
             <li>{l(profile.availability)}</li>

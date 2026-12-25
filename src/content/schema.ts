@@ -13,6 +13,7 @@ export const profileSchema = z.object({
   shortName: z.string(),
   location: text,
   email: z.string().email(),
+  phone: z.string().optional(),
   links: z.object({ github: z.string().url(), linkedin: z.string().url() }),
   cvPdf: z.object({ es: z.string().startsWith("/"), en: z.string().startsWith("/") }).optional(),
   photo: z.string().startsWith("/").optional(),
