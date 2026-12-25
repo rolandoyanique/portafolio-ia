@@ -66,3 +66,13 @@ describe("profileToMarkdown", () => {
     }
   });
 });
+
+describe("/profile.json", () => {
+  it("no publica el teléfono", async () => {
+    const { GET } = await import("../src/pages/profile.json");
+    const response = await GET({} as never);
+    const body = await response.json();
+    expect(body.phone).toBeUndefined();
+    expect(body.name).toBe(profile.name);
+  });
+});
