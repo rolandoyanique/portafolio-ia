@@ -12,5 +12,4 @@ const { locale } = Astro.props;
 
 <footer class="container site-footer">
   <p>© {new Date().getFullYear()} {profile.name}</p>
-  <p class="muted">{ui[locale].footer} <a href={locale === "es" ? "/llms.txt" : "/llms-en.txt"}>llms.txt</a> · <a href="/profile.json">profile.json</a></p>
 </footer>

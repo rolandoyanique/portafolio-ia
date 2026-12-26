@@ -98,7 +98,6 @@ export const ui = {
       success: "Mensaje recibido. Te responderé pronto.",
       error: "No se pudo enviar. Escríbeme directamente al correo."
     },
-    footer: "Hecho con Astro y Cloudflare. Contenido legible por IA en"
   },
   en: {
     htmlTitle: "Rolando Yanique · AI-Augmented Full Stack Engineer",
@@ -197,7 +196,6 @@ export const ui = {
       success: "Message received. I'll get back to you soon.",
       error: "Couldn't send it. Please email me directly."
     },
-    footer: "Built with Astro and Cloudflare. AI-readable content at"
   }
 } satisfies Record<Locale, unknown>;
 
