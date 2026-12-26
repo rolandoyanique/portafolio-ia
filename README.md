@@ -50,15 +50,15 @@ rompe el build en vez de publicarse.
 ## Primer despliegue en Cloudflare
 
 ```powershell
-npx cf login
-npx cf d1 create portfolio                   # copia el UUID que devuelve
+npx cf auth login
+npx cf d1 create --name portfolio            # copia el UUID que devuelve
 # pega el UUID en D1_DATABASE_ID dentro de cloudflare.config.ts
 npm run db:migrate:remote -- <UUID>
-npx cf secret put GEMINI_API_KEY
-npm run deploy
+# pon tu clave en .dev.vars; el primer deploy la sube como secreto
+npm run deploy -- --secrets-file .dev.vars   # siguientes veces: npm run deploy
 ```
 
-Después del primer deploy, define `SITE_URL` con la URL pública (o con tu dominio) para que el
+Publicado en <https://rolando-yanique-portfolio.rolandoyanique.workers.dev>. Si cambias de dominio, define `SITE_URL` (o cambia `site` en `astro.config.mjs`) para que el
 canonical, el hreflang y `llms.txt` apunten bien.
 
 ## Ver los mensajes de contacto

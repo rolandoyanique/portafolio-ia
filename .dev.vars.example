@@ -1,4 +1,4 @@
 # Copia este archivo como .dev.vars para desarrollo local. No lo subas a git.
 # Clave gratuita: https://aistudio.google.com/apikey
-# En producción: npx wrangler secret put GEMINI_API_KEY
+# En producción, el primer deploy la sube como secreto: npm run deploy -- --secrets-file .dev.vars
 GEMINI_API_KEY=
