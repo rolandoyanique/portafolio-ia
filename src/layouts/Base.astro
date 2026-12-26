@@ -70,6 +70,10 @@ const personJsonLd = {
       document.documentElement.dataset.theme = theme;
     </script>
     <script type="application/ld+json" set:html={JSON.stringify(personJsonLd)} />
+    {import.meta.env.PROD && (
+      // Cloudflare Web Analytics: sin cookies; el token es público por diseño.
+      <script is:inline defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "c3df9b695b914d318161b0bf5bdb1b70"}'></script>
+    )}
   </head>
   <body>
     <a class="skip-link" href="#main">{t.skip}</a>
