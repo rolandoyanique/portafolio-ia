@@ -217,7 +217,7 @@ export const profile = profileSchema.parse({
         { es: "Un solo archivo de contenido alimenta el sitio, el chat, el CV y llms.txt.", en: "One content file feeds the site, the chat, the CV and llms.txt." },
         { es: "Desarrollado con Claude Code: especificación, pruebas y revisión humana en cada cambio.", en: "Built with Claude Code: spec, tests and human review on every change." }
       ],
-      repo: "https://github.com/rolandoyanique"
+      repo: "https://github.com/rolandoyanique/portafolio-ia"
     },
     {
       slug: "indriver-clone",
