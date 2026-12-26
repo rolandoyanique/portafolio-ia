@@ -1,5 +1,6 @@
 import { profile } from "../content/profile";
 
 /** Solo los proyectos con arquitectura documentada tienen página de caso. */
-export const caseStaticPaths = () =>
-  profile.projects.filter((project) => project.architecture).map((project) => ({ params: { slug: project.slug } }));
+export const caseProjects = profile.projects.filter((project) => project.architecture);
+
+export const caseStaticPaths = () => caseProjects.map((project) => ({ params: { slug: project.slug } }));

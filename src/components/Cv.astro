@@ -16,11 +16,13 @@ const t = ui[locale];
 const c = t.cv;
 const l = (value: Record<Locale, string>) => value[locale];
 const years = yearsSince(profile.careerStart);
+// Portafolio en el CV: en el PDF es la vía para llegar a los casos de estudio y al asistente.
+const siteUrl = new URL(routes.home[locale], Astro.site).href;
 const otherLocale: Locale = locale === "es" ? "en" : "es";
 const personal = profile.projects.filter((project) => project.kind === "personal");
 const period = (start: string, end: string | null) =>
   `${formatYearMonth(start, locale)} – ${end ? formatYearMonth(end, locale) : t.present}`;
-const hours = (value?: number) => (value ? ` · ${value} h` : "");
+const hours = (value?: number) => (value ? `, ${value} h` : "");
 ---
 
 <Base locale={locale} paths={routes.cv} title={c.title}>
@@ -45,6 +47,7 @@ const hours = (value?: number) => (value ? ` · ${value} h` : "");
             <li><a href={`mailto:${profile.email}`}>{profile.email}</a></li>
             {profile.phone && <li><a href={`tel:${profile.phone.replace(/\s/g, "")}`}>{profile.phone}</a></li>}
             <li><a href={profile.links.linkedin}>{profile.links.linkedin.replace(/^https:\/\/(www\.)?/, "").replace(/\/$/, "")}</a></li>
+            <li><a href={siteUrl}>{siteUrl.replace(/^https:\/\//, "").replace(/\/$/, "")}</a></li>
             <li><a href={profile.links.github}>{profile.links.github.replace(/^https:\/\//, "")}</a></li>
             <li>{l(profile.availability)}</li>
           </ul>
@@ -73,45 +76,43 @@ const hours = (value?: number) => (value ? ` · ${value} h` : "");
         <h2>{c.experience}</h2>
         {profile.experience.map((job) => (
           <div class="cv-job">
-            <div class="cv-job-head">
-              <h3>{l(job.role)} · {job.company}</h3>
-              <span>{period(job.start, job.end)}</span>
-            </div>
-            {job.context && <p class="cv-muted">{l(job.context)}</p>}
+            <h3>{l(job.role)} · {job.company}</h3>
+            <p class="cv-muted">{[period(job.start, job.end), job.context && l(job.context)].filter(Boolean).join(" · ")}</p>
             {job.highlights.length > 0 && <ul>{job.highlights.map((highlight) => <li>{l(highlight)}</li>)}</ul>}
             {job.tech.length > 0 && <p class="cv-tech">{job.tech.join(" · ")}</p>}
           </div>
         ))}
       </section>
 
-      <div class="cv-columns">
-        <section>
-          <h2>{c.skills}</h2>
-          <dl class="cv-skills">
-            {profile.skills.map((skill) => (
-              <div><dt>{l(skill.group)}</dt><dd>{skill.items.join(", ")}</dd></div>
-            ))}
-          </dl>
-        </section>
-        <section>
-          <h2>{c.certifications}</h2>
-          <ul class="cv-plain">
-            {profile.certifications.map((cert) => (
-              <li><strong>{cert.name}</strong><span class="cv-muted">{cert.issuer} · {formatYearMonth(cert.date, locale)} · ID {cert.credentialId}</span></li>
-            ))}
-          </ul>
-          <h2>{c.education}</h2>
-          <ul class="cv-plain">
-            {profile.education.map((item) => (
-              <li><strong>{l(item.title)}</strong><span class="cv-muted">{item.institution} · {item.period} · {l(item.status)}</span></li>
-            ))}
-          </ul>
-          <h2>{c.languages}</h2>
-          <ul class="cv-plain">
-            {profile.languages.map((language) => <li>{l(language.name)}: <span class="cv-muted">{l(language.level)}</span></li>)}
-          </ul>
-        </section>
-      </div>
+      <section>
+        <h2>{c.skills}</h2>
+        {profile.skills.map((skill) => <p><strong>{l(skill.group)}:</strong> {skill.items.join(", ")}</p>)}
+      </section>
+
+      <section>
+        <h2>{c.certifications}</h2>
+        <ul class="cv-plain">
+          {profile.certifications.map((cert) => (
+            <li><strong>{cert.name}</strong><span class="cv-muted">{cert.issuer} · {formatYearMonth(cert.date, locale)} · ID {cert.credentialId}</span></li>
+          ))}
+        </ul>
+      </section>
+
+      <section>
+        <h2>{c.education}</h2>
+        <ul class="cv-plain">
+          {profile.education.map((item) => (
+            <li><strong>{l(item.title)}</strong><span class="cv-muted">{item.institution} · {item.period} · {l(item.status)}</span></li>
+          ))}
+        </ul>
+      </section>
+
+      <section>
+        <h2>{c.languages}</h2>
+        <ul class="cv-plain">
+          {profile.languages.map((language) => <li>{l(language.name)}: <span class="cv-muted">{l(language.level)}</span></li>)}
+        </ul>
+      </section>
 
       <section>
         <h2>{c.projects}</h2>
@@ -124,18 +125,12 @@ const hours = (value?: number) => (value ? ` · ${value} h` : "");
 
       <section>
         <h2>{c.courses}</h2>
-        <div class="cv-courses">
-          {profile.training.map((group) => (
-            <div>
-              <h3>{l(group.category)}</h3>
-              <ul class="cv-plain">
-                {group.courses.map((course) => (
-                  <li>{course.name} <span class="cv-muted">· {course.issuer}, {course.year}{hours(course.hours)}</span></li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
+        {profile.training.map((group) => (
+          <p class="cv-courses">
+            <strong>{l(group.category)}:</strong>{" "}
+            {group.courses.map((course) => `${course.name} (${course.issuer}, ${course.year}${hours(course.hours)})`).join("; ")}.
+          </p>
+        ))}
       </section>
     </article>
   </main>

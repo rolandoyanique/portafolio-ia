@@ -3,6 +3,7 @@ import { profile } from "../content/profile";
 import type { Locale } from "../content/schema";
 import { ui } from "../i18n/ui";
 import { projectPaths, routes, type LocalizedPaths } from "../i18n/routes";
+import { caseProjects } from "../lib/case-paths";
 
 interface Props {
   locale: Locale;
@@ -20,7 +21,7 @@ const sections = [
   { href: `${home}#experiencia`, label: t.nav.experience },
   { href: `${home}#contacto`, label: t.nav.contact }
 ];
-const cases = profile.projects.filter((project) => project.architecture);
+
 ---
 
 <header class="site-header">
@@ -51,7 +52,7 @@ const cases = profile.projects.filter((project) => project.architecture);
     {sections.map((item) => <a class="palette-item" href={item.href} data-palette-item>{item.label}</a>)}
     <a class="palette-item" href={routes.cv[locale]} data-palette-item>{t.ctaCvWeb}</a>
     <p class="palette-group">{t.palette.projects}</p>
-    {cases.map((project) => <a class="palette-item" href={projectPaths(project.slug)[locale]} data-palette-item>{project.title[locale]}</a>)}
+    {caseProjects.map((project) => <a class="palette-item" href={projectPaths(project.slug)[locale]} data-palette-item>{project.title[locale]}</a>)}
     <p class="palette-group">{t.palette.actions}</p>
     <button class="palette-item" type="button" data-palette-item data-theme-toggle>{t.palette.theme}</button>
     <a class="palette-item" href={paths[otherLocale]} hreflang={otherLocale} data-palette-item>{t.langSwitch}</a>

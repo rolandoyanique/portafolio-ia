@@ -76,3 +76,16 @@ describe("/profile.json", () => {
     expect(body.name).toBe(profile.name);
   });
 });
+
+describe("/sitemap.xml", () => {
+  it("incluye inicio, CV y cada caso en ambos idiomas, con hreflang", async () => {
+    const { GET } = await import("../src/pages/sitemap.xml");
+    const { caseProjects } = await import("../src/lib/case-paths");
+    const response = await GET({ site: new URL("https://example.dev") } as never);
+    const xml = await response.text();
+    for (const path of ["/", "/en/", "/cv/", "/en/cv/", ...caseProjects.flatMap((p) => [`/proyectos/${p.slug}/`, `/en/projects/${p.slug}/`])]) {
+      expect(xml).toContain(`<loc>https://example.dev${path}</loc>`);
+    }
+    expect(xml).toContain('hreflang="en"');
+  });
+});

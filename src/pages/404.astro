@@ -1,0 +1,20 @@
+---
+import SiteFooter from "../components/SiteFooter.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import { routes } from "../i18n/routes";
+import Base from "../layouts/Base.astro";
+---
+
+<Base locale="es" title="Página no encontrada">
+  <SiteHeader locale="es" paths={routes.home} />
+  <main id="main" class="container not-found">
+    <h1>404</h1>
+    <p>Esta página no existe o cambió de dirección. <span lang="en">This page doesn't exist.</span></p>
+    <p class="hero-actions">
+      <a class="button button-primary" href={routes.home.es}>Ir al portafolio</a>
+      <a class="button" href={routes.cv.es}>Ver el CV</a>
+      <a class="button button-ghost" href={routes.home.en} lang="en">English</a>
+    </p>
+  </main>
+  <SiteFooter locale="es" />
+</Base>

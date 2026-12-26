@@ -43,7 +43,11 @@ rompe el build en vez de publicarse.
   Vuelve a generarlo cada vez que cambies `profile.ts`.
 - **Casos de estudio:** un proyecto con `architecture` (y opcionalmente `decisions`) tiene
   su página en `/proyectos/<slug>/` y `/en/projects/<slug>/`.
-- **Foto:** cópiala a `public/images/` y agrega `photo`.
+- **Foto:** cópiala a `public/images/` y agrega `photo`. La página de inicio usa además
+  `rolando-yanique-320.webp` y `-640.webp`; regenéralas con `sharp` si cambias la foto.
+- **Vista previa al compartir (LinkedIn, WhatsApp):** `public/images/og.png` (1200×630) sale de
+  `scripts/og.html`. Si cambias tu titular, edítalo y captúralo con Edge:
+  `msedge --headless=new --window-size=1200,630 --screenshot=public/images/og.png scripts/og.html`.
 - **Capturas de proyectos:** cópialas a `public/images/` y agrega `image` en cada proyecto.
 - **Textos de la interfaz:** están en `src/i18n/ui.ts`.
 

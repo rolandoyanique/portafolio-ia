@@ -1,11 +1,11 @@
 ---
-import { profile } from "../content/profile";
 import type { Locale } from "../content/schema";
 import { ui } from "../i18n/ui";
 import { projectPaths, routes } from "../i18n/routes";
 import Base from "../layouts/Base.astro";
 import SiteFooter from "./SiteFooter.astro";
 import SiteHeader from "./SiteHeader.astro";
+import { caseProjects } from "../lib/case-paths";
 
 interface Props {
   locale: Locale;
@@ -15,10 +15,10 @@ interface Props {
 const { locale, slug } = Astro.props;
 const t = ui[locale];
 const l = (value: Record<Locale, string>) => value[locale];
-const cases = profile.projects.filter((project) => project.architecture);
-const index = cases.findIndex((project) => project.slug === slug);
-const project = cases[index];
-const next = cases[(index + 1) % cases.length];
+
+const index = caseProjects.findIndex((project) => project.slug === slug);
+const project = caseProjects[index];
+const next = caseProjects[(index + 1) % caseProjects.length];
 const paths = projectPaths(slug);
 ---
 

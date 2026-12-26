@@ -256,6 +256,10 @@ code {
   opacity: 0.45;
 }
 
+.hero-photo picture {
+  display: block;
+}
+
 .hero-photo img {
   display: block;
   width: 100%;
@@ -1067,6 +1071,13 @@ textarea {
   font-size: 9pt;
 }
 
+/* Separación táctil de 24 px entre enlaces en pantalla; en papel no hace falta. */
+@media screen {
+  .cv-contact li {
+    padding-block: 0.3rem;
+  }
+}
+
 .cv h2 {
   margin: 1rem 0 0.4rem;
   font-size: 11pt;
@@ -1099,41 +1110,9 @@ textarea {
   break-inside: avoid;
 }
 
-.cv-job-head {
-  display: flex;
-  justify-content: space-between;
-  gap: 1rem;
-}
-
-.cv-job-head span {
-  flex-shrink: 0;
-  color: var(--muted);
-  font-size: 9pt;
-}
-
 .cv-tech {
   color: var(--muted);
   font: 8.5pt var(--font-mono);
-}
-
-.cv-columns {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1.5rem;
-}
-
-.cv-skills {
-  display: grid;
-  gap: 0.3rem;
-  margin: 0;
-}
-
-.cv-skills dt {
-  font-weight: 700;
-}
-
-.cv-skills dd {
-  margin: 0;
 }
 
 .cv .cv-plain {
@@ -1151,15 +1130,9 @@ textarea {
   display: block;
 }
 
-.cv-courses {
-  columns: 2;
-  column-gap: 1.5rem;
+.cv .cv-courses {
+  margin-top: 0.3rem;
   font-size: 9pt;
-}
-
-.cv-courses > div {
-  break-inside: avoid;
-  margin-bottom: 0.6rem;
 }
 
 @media (max-width: 640px) {
@@ -1169,12 +1142,6 @@ textarea {
   .cv-header {
     flex-direction: column;
     align-items: flex-start;
-  }
-  .cv-columns {
-    grid-template-columns: 1fr;
-  }
-  .cv-courses {
-    columns: 1;
   }
 }
 
@@ -1198,4 +1165,17 @@ textarea {
     box-shadow: none;
     border-radius: 0;
   }
+}
+
+.not-found {
+  min-height: 60vh;
+  display: grid;
+  align-content: center;
+  gap: 0.5rem;
+}
+
+.not-found h1 {
+  margin: 0;
+  font-size: clamp(4rem, 15vw, 8rem);
+  color: var(--accent);
 }
