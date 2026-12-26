@@ -18,7 +18,7 @@ También publica `/llms.txt`, `/llms-en.txt` y `/profile.json` para buscadores y
 ```powershell
 npm install
 Copy-Item .dev.vars.example .dev.vars      # pega tu GEMINI_API_KEY (opcional)
-npm run db:migrate:local -- 00000000-0000-4000-8000-000000000001
+npm run db:migrate:local -- 68e27c5a-02e4-41cc-b798-64ff38f04b8a
 npm run dev                                 # http://localhost:4321
 ```
 

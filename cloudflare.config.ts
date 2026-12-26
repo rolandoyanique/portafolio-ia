@@ -1,8 +1,7 @@
 import { bindings, defineConfig } from "cf/config";
 
-// ID provisional: sirve solo para desarrollo local. Antes del primer deploy,
-// créala con `npx cf d1 create portfolio` y pega aquí el UUID que devuelve.
-const D1_DATABASE_ID = "00000000-0000-4000-8000-000000000001";
+// Base D1 de producción (creada con `npx cf d1 create --name portfolio`).
+const D1_DATABASE_ID = "68e27c5a-02e4-41cc-b798-64ff38f04b8a";
 
 export default defineConfig(() => ({
   worker: {
