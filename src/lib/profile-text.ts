@@ -18,6 +18,8 @@ export function profileToMarkdown(profile: Profile, locale: Locale, now = new Da
     `- ${es ? "Ubicación" : "Location"}: ${t(profile.location)}`,
     `- ${es ? "Experiencia" : "Experience"}: ${yearsSince(profile.careerStart, now)}+ ${es ? "años en desarrollo de software (desde 2014)" : "years in software development (since 2014)"}`,
     `- ${es ? "Disponibilidad" : "Availability"}: ${t(profile.availability)}`,
+    `- ${es ? "Modalidad" : "Work mode"}: ${t(profile.workModes)} · ${profile.timezone}`,
+    `- ${es ? "Stack principal" : "Core stack"}: ${profile.coreStack.join(", ")}`,
     `- Email: ${profile.email}`,
     `- GitHub: ${profile.links.github}`,
     `- LinkedIn: ${profile.links.linkedin}`,

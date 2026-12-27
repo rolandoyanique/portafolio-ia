@@ -2,9 +2,9 @@ import type { Locale } from "../content/schema";
 
 export const ui = {
   es: {
-    htmlTitle: "Rolando Yanique · Full Stack Engineer potenciado con IA",
+    htmlTitle: "Rolando Yanique | Desarrollador Full Stack y Oracle DBA · Bolivia",
     description:
-      "Full Stack Engineer y Data Engineer con más de una década en banca y gobierno. Angular, Vue, Spring Boot, .NET, Oracle y PostgreSQL, con desarrollo asistido por IA.",
+      "Desarrollador Full Stack y Oracle DBA en La Paz, Bolivia: 12+ años en banca y gobierno con Angular, Spring Boot, .NET, Oracle APEX y PostgreSQL, asistido por IA.",
     skip: "Saltar al contenido",
     nav: { work: "Proyectos", experience: "Experiencia", ai: "IA", contact: "Contacto", cv: "CV" },
     yearsLabel: "años en desarrollo de software",
@@ -50,6 +50,32 @@ export const ui = {
     },
     themeToggle: "Cambiar tema claro/oscuro",
     langSwitch: "English",
+    quick: {
+      title: "En 30 segundos",
+      experience: "Experiencia",
+      years: (n: number) => `${n}+ años en desarrollo (desde 2014)`,
+      stack: "Stack principal",
+      mode: "Modalidad",
+      timezone: "Zona horaria",
+      availability: "Disponibilidad",
+      languages: "Idiomas"
+    },
+    match: {
+      title: "¿Encajo en tu vacante?",
+      intro: "Pega la descripción del puesto y el asistente la compara con mi experiencia real: qué requisitos cumplo, con evidencia, y cuáles no.",
+      label: "Descripción de la vacante",
+      placeholder: "Pega aquí los requisitos y responsabilidades del puesto…",
+      submit: "Comparar con mi perfil",
+      sending: "Analizando…",
+      fits: "Requisitos que cumplo",
+      gaps: "Brechas o requisitos por confirmar",
+      verdict: "Resumen",
+      disclaimer: "Análisis automático con IA sobre los datos de este portafolio. Confírmalo conmigo en una entrevista.",
+      tooShort: "Pega una descripción más completa (al menos 80 caracteres).",
+      error: "No se pudo analizar ahora. Intenta más tarde o escríbeme directamente.",
+      cta: "Hablemos de esta vacante"
+    },
+    sticky: { contact: "Contactar", cv: "CV" },
     sections: {
       roles: "Qué hago",
       work: "Proyectos destacados",
@@ -100,9 +126,9 @@ export const ui = {
     },
   },
   en: {
-    htmlTitle: "Rolando Yanique · AI-Augmented Full Stack Engineer",
+    htmlTitle: "Rolando Yanique | Full Stack Developer & Oracle DBA · Bolivia",
     description:
-      "Full Stack and Data Engineer with over a decade in banking and government. Angular, Vue, Spring Boot, .NET, Oracle and PostgreSQL, with AI-assisted development.",
+      "Full Stack Developer and Oracle DBA in Bolivia: 12+ years in banking and government with Angular, Spring Boot, .NET, Oracle APEX and PostgreSQL, AI-assisted.",
     skip: "Skip to content",
     nav: { work: "Projects", experience: "Experience", ai: "AI", contact: "Contact", cv: "CV" },
     yearsLabel: "years in software development",
@@ -148,6 +174,32 @@ export const ui = {
     },
     themeToggle: "Toggle light/dark theme",
     langSwitch: "Español",
+    quick: {
+      title: "At a glance",
+      experience: "Experience",
+      years: (n: number) => `${n}+ years in development (since 2014)`,
+      stack: "Core stack",
+      mode: "Work mode",
+      timezone: "Time zone",
+      availability: "Availability",
+      languages: "Languages"
+    },
+    match: {
+      title: "Do I fit your role?",
+      intro: "Paste the job description and the assistant compares it with my actual experience: which requirements I meet, with evidence, and which I don't.",
+      label: "Job description",
+      placeholder: "Paste the role's requirements and responsibilities here…",
+      submit: "Compare with my profile",
+      sending: "Analyzing…",
+      fits: "Requirements I meet",
+      gaps: "Gaps or requirements to confirm",
+      verdict: "Summary",
+      disclaimer: "Automated AI analysis based on this portfolio's data. Please confirm it with me in an interview.",
+      tooShort: "Please paste a fuller description (at least 80 characters).",
+      error: "Couldn't analyze it right now. Try again later or email me directly.",
+      cta: "Let's talk about this role"
+    },
+    sticky: { contact: "Contact", cv: "CV" },
     sections: {
       roles: "What I do",
       work: "Featured projects",

@@ -50,6 +50,7 @@ const sections = [
   <div class="palette-list" data-palette-list>
     <p class="palette-group">{t.palette.sections}</p>
     {sections.map((item) => <a class="palette-item" href={item.href} data-palette-item>{item.label}</a>)}
+    <a class="palette-item" href={`${home}#vacante`} data-palette-item>{t.match.title}</a>
     <a class="palette-item" href={routes.cv[locale]} data-palette-item>{t.ctaCvWeb}</a>
     <p class="palette-group">{t.palette.projects}</p>
     {caseProjects.map((project) => <a class="palette-item" href={projectPaths(project.slug)[locale]} data-palette-item>{project.title[locale]}</a>)}

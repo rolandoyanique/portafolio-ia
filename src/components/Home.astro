@@ -5,6 +5,7 @@ import { ui } from "../i18n/ui";
 import { projectPaths, routes } from "../i18n/routes";
 import { formatYearMonth, yearsSince } from "../lib/format";
 import Chat from "./Chat.astro";
+import JobMatch from "./JobMatch.astro";
 import ContactForm from "./ContactForm.astro";
 import SiteFooter from "./SiteFooter.astro";
 import SiteHeader from "./SiteHeader.astro";
@@ -43,7 +44,7 @@ const metrics = [{ value: `${years}+`, label: t.yearsLabel }, ...profile.metrics
         </ul>
         <div class="hero-actions">
           <a class="button button-primary" href="#contacto">{t.ctaContact}</a>
-          {profile.cvPdf && <a class="button" href={profile.cvPdf[locale]} download>{t.ctaCv}</a>}
+          {profile.cvPdf && <a class="button" href={profile.cvPdf[locale]} download data-track="cv_download">{t.ctaCv}</a>}
           <a class="button button-ghost" href={routes.cv[locale]}>{t.ctaCvWeb} →</a>
         </div>
       </div>
@@ -60,6 +61,7 @@ const metrics = [{ value: `${years}+`, label: t.yearsLabel }, ...profile.metrics
     <div class="container ask-bar">
       <p class="muted small">{t.askLabel}</p>
       <ul>
+        <li><a class="chip chip-accent" href="#vacante">{t.match.title}</a></li>
         {profile.faq.slice(0, 3).map((item) => (
           <li><a class="chip" href="#ia" data-ask={l(item.question)}>{l(item.question)}</a></li>
         ))}
@@ -71,6 +73,26 @@ const metrics = [{ value: `${years}+`, label: t.yearsLabel }, ...profile.metrics
         {metrics.map((metric) => <div><dt data-count>{metric.value}</dt><dd>{metric.label}</dd></div>)}
       </dl>
     </div>
+
+    <div class="container">
+      <section class="card" aria-labelledby="quick-title">
+        <h2 id="quick-title" class="eyebrow">{t.quick.title}</h2>
+        <dl class="quick">
+          <div><dt>{t.quick.experience}</dt><dd>{t.quick.years(years)}</dd></div>
+          <div><dt>{t.quick.stack}</dt><dd>{profile.coreStack.join(" · ")}</dd></div>
+          <div><dt>{t.quick.mode}</dt><dd>{l(profile.workModes)}</dd></div>
+          <div><dt>{t.quick.timezone}</dt><dd>{profile.timezone}</dd></div>
+          <div><dt>{t.quick.availability}</dt><dd>{l(profile.availability)}</dd></div>
+          <div><dt>{t.quick.languages}</dt><dd>{profile.languages.slice(0, 2).map((language) => `${l(language.name)} (${l(language.level)})`).join(" · ")}</dd></div>
+        </dl>
+      </section>
+    </div>
+  </section>
+
+  <section class="container section" id="vacante" aria-labelledby="match-title">
+    <h2 id="match-title" class="section-title">{t.match.title}</h2>
+    <p class="lead">{t.match.intro}</p>
+    <JobMatch locale={locale} />
   </section>
 
   <section class="container section reveal" aria-labelledby="roles-title">
@@ -252,7 +274,12 @@ const metrics = [{ value: `${years}+`, label: t.yearsLabel }, ...profile.metrics
   </section>
 </main>
 
-<SiteFooter locale={locale} />
+<SiteFooter />
+
+<nav class="sticky-cta" aria-label={t.sticky.contact}>
+  <a class="button button-primary" href="#contacto">{t.sticky.contact}</a>
+  {profile.cvPdf && <a class="button" href={profile.cvPdf[locale]} download data-track="cv_download">{t.sticky.cv}</a>}
+</nav>
 
 <script>
   // Contadores: el HTML ya trae el valor final; la animación es solo una mejora.

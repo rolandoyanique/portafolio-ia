@@ -2,6 +2,7 @@ import type { APIRoute } from "astro";
 import { env } from "cloudflare:workers";
 import { profile } from "../../content/profile";
 import { AssistantUnavailable, askGemini, buildSystemPrompt, chatRequestSchema } from "../../lib/chat";
+import { countEvent } from "../../lib/events";
 import { allowRequest, hashIp, rules } from "../../lib/rate-limit";
 
 export const prerender = false;
@@ -25,6 +26,7 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
       systemPrompt: buildSystemPrompt(profile, parsed.data.locale),
       messages: parsed.data.messages
     });
+    await countEvent(env.DB, "chat");
     return json({ answer });
   } catch (error) {
     if (error instanceof AssistantUnavailable) {

@@ -16,6 +16,10 @@ export const profile = profileSchema.parse({
   },
   careerStart: "2014-02",
   availability: { es: "Disponible de inmediato", en: "Available immediately" },
+  // Modalidad confirmada por Rolando el 2026-12-27.
+  workModes: { es: "Remoto o presencial (La Paz / El Alto); ambas modalidades", en: "Remote or on-site (La Paz / El Alto); either works" },
+  timezone: "UTC-4",
+  coreStack: ["Angular", "Spring Boot", "Oracle / PL/SQL", "PostgreSQL", ".NET / SQL Server", "Vue / Nuxt"],
   photo: "/images/rolando-yanique.jpg",
   cvPdf: { es: "/cv/rolando-yanique-cv-es.pdf", en: "/cv/rolando-yanique-cv-en.pdf" },
   headline: {

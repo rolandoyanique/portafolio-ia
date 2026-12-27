@@ -1,0 +1,109 @@
+---
+import type { Locale } from "../content/schema";
+import { ui } from "../i18n/ui";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = ui[locale].match;
+---
+
+<div
+  class="card match"
+  data-match
+  data-locale={locale}
+  data-label-submit={t.submit}
+  data-label-sending={t.sending}
+  data-label-too-short={t.tooShort}
+  data-label-error={t.error}
+>
+  <form class="match-form" data-match-form>
+    <label for={`match-input-${locale}`}>{t.label}</label>
+    <textarea id={`match-input-${locale}`} name="job" rows="7" minlength="80" maxlength="6000" required placeholder={t.placeholder}></textarea>
+    <p class="muted small" data-match-status role="status" aria-live="polite"></p>
+    <button class="button button-primary" type="submit">{t.submit}</button>
+  </form>
+
+  <div class="match-result" data-match-result hidden tabindex="-1">
+    <h3>{t.verdict}</h3>
+    <p data-match-verdict></p>
+    <div class="grid-2">
+      <div>
+        <h3 class="match-fits">{t.fits}</h3>
+        <ul class="plain" data-match-fits></ul>
+      </div>
+      <div>
+        <h3 class="match-gaps">{t.gaps}</h3>
+        <ul class="plain" data-match-gaps></ul>
+      </div>
+    </div>
+    <p class="muted small">{t.disclaimer}</p>
+    <a class="button button-primary" href="#contacto">{t.cta}</a>
+  </div>
+</div>
+
+<script>
+  type MatchResult = {
+    verdict: string;
+    fits: { requirement: string; evidence: string }[];
+    gaps: { requirement: string; note: string }[];
+  };
+
+  for (const root of document.querySelectorAll<HTMLElement>("[data-match]")) {
+    const t = root.dataset;
+    const form = root.querySelector<HTMLFormElement>("[data-match-form]")!;
+    const status = root.querySelector<HTMLElement>("[data-match-status]")!;
+    const button = form.querySelector<HTMLButtonElement>("button")!;
+    const result = root.querySelector<HTMLElement>("[data-match-result]")!;
+
+    // textContent en todo: la respuesta del modelo nunca se interpreta como HTML.
+    const fill = (selector: string, items: { title: string; body: string }[]) => {
+      const list = root.querySelector<HTMLElement>(selector)!;
+      list.replaceChildren(
+        ...items.map(({ title, body }) => {
+          const li = document.createElement("li");
+          const strong = document.createElement("strong");
+          strong.textContent = title;
+          const span = document.createElement("span");
+          span.className = "muted";
+          span.textContent = body;
+          li.append(strong, span);
+          return li;
+        })
+      );
+    };
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const jobDescription = (form.elements.namedItem("job") as HTMLTextAreaElement).value.trim();
+      if (jobDescription.length < 80) {
+        status.textContent = t.labelTooShort!;
+        return;
+      }
+      status.textContent = "";
+      button.disabled = true;
+      button.textContent = t.labelSending!;
+      try {
+        const response = await fetch("/api/match", {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({ locale: root.dataset.locale, jobDescription })
+        });
+        if (!response.ok) throw new Error(String(response.status));
+        const data = (await response.json()) as MatchResult;
+        root.querySelector<HTMLElement>("[data-match-verdict]")!.textContent = data.verdict;
+        fill("[data-match-fits]", data.fits.map((f) => ({ title: f.requirement, body: f.evidence })));
+        fill("[data-match-gaps]", data.gaps.map((g) => ({ title: g.requirement, body: g.note })));
+        result.hidden = false;
+        result.focus();
+      } catch {
+        status.textContent = t.labelError!;
+      } finally {
+        button.disabled = false;
+        button.textContent = t.labelSubmit!;
+      }
+    });
+  }
+</script>

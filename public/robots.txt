@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
 Disallow: /api/
+Disallow: /og/
 
 Sitemap: https://rolando-yanique-portfolio.rolandoyanique.workers.dev/sitemap.xml

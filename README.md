@@ -45,9 +45,13 @@ rompe el build en vez de publicarse.
   su página en `/proyectos/<slug>/` y `/en/projects/<slug>/`.
 - **Foto:** cópiala a `public/images/` y agrega `photo`. La página de inicio usa además
   `rolando-yanique-320.webp` y `-640.webp`; regenéralas con `sharp` si cambias la foto.
-- **Vista previa al compartir (LinkedIn, WhatsApp):** `public/images/og.png` (1200×630) sale de
-  `scripts/og.html`. Si cambias tu titular, edítalo y captúralo con Edge:
-  `msedge --headless=new --window-size=1200,630 --screenshot=public/images/og.png scripts/og.html`.
+- **Vista previa al compartir (LinkedIn, WhatsApp):** una imagen 1200×630 por idioma para el inicio
+  y cada caso de estudio, en `public/images/og/`. Salen de la plantilla `src/pages/og/[key].astro`;
+  si cambias títulos o resultados, regenéralas con `npm run og:images` (con el sitio corriendo).
+- **Comparador de vacantes:** `/api/match` (Gemini con salida JSON validada, 3 por IP cada 10 min
+  y 60 al día en total).
+- **Estadísticas de uso:** descargas del CV, preguntas al chat y comparaciones por día, sin datos
+  del visitante. Consúltalas con `npm run stats`. Las visitas están en Cloudflare Web Analytics.
 - **Capturas de proyectos:** cópialas a `public/images/` y agrega `image` en cada proyecto.
 - **Textos de la interfaz:** están en `src/i18n/ui.ts`.
 

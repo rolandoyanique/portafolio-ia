@@ -25,12 +25,12 @@ const period = (start: string, end: string | null) =>
 const hours = (value?: number) => (value ? `, ${value} h` : "");
 ---
 
-<Base locale={locale} paths={routes.cv} title={c.title}>
+<Base locale={locale} paths={routes.cv} title={c.title} pageType="ProfilePage">
   <div class="cv-toolbar no-print">
     <a href={routes.home[locale]}>← {c.back}</a>
     <span class="cv-toolbar-actions">
       <a href={routes.cv[otherLocale]} hreflang={otherLocale}>{t.langSwitch}</a>
-      {profile.cvPdf && <a class="button" href={profile.cvPdf[locale]} download>{c.download}</a>}
+      {profile.cvPdf && <a class="button" href={profile.cvPdf[locale]} download data-track="cv_download">{c.download}</a>}
       <button class="button button-primary" type="button" data-print>{c.print}</button>
     </span>
   </div>
@@ -50,6 +50,7 @@ const hours = (value?: number) => (value ? `, ${value} h` : "");
             <li><a href={siteUrl}>{siteUrl.replace(/^https:\/\//, "").replace(/\/$/, "")}</a></li>
             <li><a href={profile.links.github}>{profile.links.github.replace(/^https:\/\//, "")}</a></li>
             <li>{l(profile.availability)}</li>
+            <li>{l(profile.workModes)} · {profile.timezone}</li>
           </ul>
         </div>
       </header>

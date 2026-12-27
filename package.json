@@ -11,7 +11,9 @@
     "db:migrate:local": "cf d1 migrations apply --local",
     "db:migrate:remote": "cf d1 migrations apply",
     "deploy": "cf deploy",
-    "cv:pdf": "node scripts/cv-pdf.mjs"
+    "cv:pdf": "node scripts/cv-pdf.mjs",
+    "og:images": "node scripts/og-images.mjs",
+    "stats": "cf d1 query 68e27c5a-02e4-41cc-b798-64ff38f04b8a --sql \"SELECT day, kind, count FROM events ORDER BY day DESC, kind\""
   },
   "dependencies": {
     "@astrojs/cloudflare": "^15.0.0",

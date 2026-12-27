@@ -1,4 +1,5 @@
 ---
+import { profile } from "../content/profile";
 import type { Locale } from "../content/schema";
 import { ui } from "../i18n/ui";
 import { projectPaths, routes } from "../i18n/routes";
@@ -6,6 +7,7 @@ import Base from "../layouts/Base.astro";
 import SiteFooter from "./SiteFooter.astro";
 import SiteHeader from "./SiteHeader.astro";
 import { caseProjects } from "../lib/case-paths";
+import { ogImagePath } from "../lib/og";
 
 interface Props {
   locale: Locale;
@@ -20,9 +22,31 @@ const index = caseProjects.findIndex((project) => project.slug === slug);
 const project = caseProjects[index];
 const next = caseProjects[(index + 1) % caseProjects.length];
 const paths = projectPaths(slug);
+const url = (path: string) => new URL(path, Astro.site).href;
+const jsonLd = [
+  {
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: profile.shortName, item: url(routes.home[locale]) },
+      { "@type": "ListItem", position: 2, name: t.sections.work, item: url(`${routes.home[locale]}#proyectos`) },
+      { "@type": "ListItem", position: 3, name: l(project.title), item: url(paths[locale]) }
+    ]
+  },
+  {
+    "@type": "CreativeWork",
+    name: l(project.title),
+    abstract: l(project.summary),
+    description: `${l(project.challenge)} ${l(project.outcome)}`,
+    keywords: project.tech.join(", "),
+    inLanguage: locale,
+    creator: { "@id": url(`${routes.home.es}#person`) },
+    ...(project.repo && { codeRepository: project.repo }),
+    url: url(paths[locale])
+  }
+];
 ---
 
-<Base locale={locale} paths={paths} title={l(project.title)} description={l(project.summary)}>
+<Base locale={locale} paths={paths} title={l(project.title)} description={l(project.summary)} ogImage={ogImagePath(`${slug}-${locale}`)} jsonLd={jsonLd}>
   <SiteHeader locale={locale} paths={paths} />
   <main id="main" class="container case-page">
     <p><a class="back-link" href={`${routes.home[locale]}#proyectos`}>← {t.caseStudy.back}</a></p>
@@ -59,5 +83,5 @@ const paths = projectPaths(slug);
       {next.slug !== slug && <a class="button" href={projectPaths(next.slug)[locale]}>{t.caseStudy.next}: {l(next.title)} →</a>}
     </p>
   </main>
-  <SiteFooter locale={locale} />
+  <SiteFooter />
 </Base>

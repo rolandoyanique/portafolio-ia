@@ -6,6 +6,7 @@ import { profile } from "../content/profile";
 import type { Locale } from "../content/schema";
 import { ui } from "../i18n/ui";
 import { routes, type LocalizedPaths } from "../i18n/routes";
+import { ogImagePath } from "../lib/og";
 
 interface Props {
   locale: Locale;
@@ -13,9 +14,16 @@ interface Props {
   paths?: LocalizedPaths;
   title?: string;
   description?: string;
+  /** Imagen 1200×630 de esta página (ver scripts/og-images.mjs). */
+  ogImage?: string;
+  noindex?: boolean;
+  /** Nodos schema.org propios de la página; se suman a Person y a la página. */
+  jsonLd?: Record<string, unknown>[];
+  /** ProfilePage para inicio y CV; WebPage para el resto. */
+  pageType?: "ProfilePage" | "WebPage";
 }
 
-const { locale, paths = routes.home, title, description } = Astro.props;
+const { locale, paths = routes.home, title, description, ogImage: ogPath, noindex = false, jsonLd = [], pageType = "WebPage" } = Astro.props;
 const t = ui[locale];
 const pageTitle = title ? `${title} · ${profile.shortName}` : t.htmlTitle;
 const pageDescription = description ?? t.description;
@@ -23,11 +31,12 @@ const canonical = new URL(paths[locale], Astro.site);
 const alternates = { es: new URL(paths.es, Astro.site), en: new URL(paths.en, Astro.site) };
 const image = profile.photo ? new URL(profile.photo, Astro.site) : undefined;
 // Vista previa 1200×630 para LinkedIn, WhatsApp y X (se genera aparte; ver README).
-const ogImage = new URL("/images/og.png", Astro.site);
+const ogImage = new URL(ogPath ?? ogImagePath(`home-${locale}`), Astro.site);
+const personId = new URL(`${routes.home.es}#person`, Astro.site).href;
 
-const personJsonLd = {
-  "@context": "https://schema.org",
+const person = {
   "@type": "Person",
+  "@id": personId,
   name: profile.name,
   jobTitle: profile.roles[0].title[locale],
   email: `mailto:${profile.email}`,
@@ -40,8 +49,20 @@ const personJsonLd = {
     "@type": "EducationalOccupationalCredential",
     name: cert.name,
     recognizedBy: { "@type": "Organization", name: cert.issuer }
-  }))
+  })),
+  alumniOf: profile.education.map((item) => ({ "@type": "EducationalOrganization", name: item.institution })),
+  knowsLanguage: profile.languages.map((language) => language.name[locale])
 };
+const page = {
+  "@type": pageType,
+  "@id": canonical.href,
+  url: canonical.href,
+  name: pageTitle,
+  description: pageDescription,
+  inLanguage: locale,
+  ...(pageType === "ProfilePage" ? { mainEntity: { "@id": personId } } : { about: { "@id": personId } })
+};
+const graph = { "@context": "https://schema.org", "@graph": [person, page, ...jsonLd] };
 ---
 
 <!doctype html>
@@ -51,6 +72,7 @@ const personJsonLd = {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{pageTitle}</title>
     <meta name="description" content={pageDescription} />
+    {noindex && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={canonical} />
     <link rel="alternate" hreflang="es" href={alternates.es} />
     <link rel="alternate" hreflang="en" href={alternates.en} />
@@ -74,7 +96,7 @@ const personJsonLd = {
       const theme = stored ?? (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
       document.documentElement.dataset.theme = theme;
     </script>
-    <script type="application/ld+json" set:html={JSON.stringify(personJsonLd)} />
+    <script type="application/ld+json" set:html={JSON.stringify(graph)} />
     {import.meta.env.PROD && (
       // Cloudflare Web Analytics: sin cookies; el token es público por diseño.
       <script is:inline defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "c3df9b695b914d318161b0bf5bdb1b70"}'></script>
@@ -83,5 +105,12 @@ const personJsonLd = {
   <body>
     <a class="skip-link" href="#main">{t.skip}</a>
     <slot />
+    <script>
+      // Cuenta descargas del CV (solo el tipo de evento, sin datos del visitante).
+      document.addEventListener("click", (event) => {
+        const link = (event.target as Element).closest<HTMLElement>("[data-track]");
+        if (link) navigator.sendBeacon("/api/event", new Blob([JSON.stringify({ kind: link.dataset.track })], { type: "application/json" }));
+      });
+    </script>
   </body>
 </html>

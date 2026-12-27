@@ -13,7 +13,11 @@ export type RateRule = { kind: string; windowMs: number; maxPerIp: number; maxGl
 export const rules = {
   // El nivel gratuito de Gemini es pequeño: el tope global protege la cuota del día.
   chat: { kind: "chat", windowMs: 10 * 60_000, maxPerIp: 10, maxGlobal: 150 },
-  contact: { kind: "contact", windowMs: 60 * 60_000, maxPerIp: 5 }
+  contact: { kind: "contact", windowMs: 60 * 60_000, maxPerIp: 5 },
+  // Cada comparación envía el perfil completo y una vacante larga: tope más bajo.
+  match: { kind: "match", windowMs: 10 * 60_000, maxPerIp: 3, maxGlobal: 60 },
+  // Evita inflar el contador de descargas desde una sola IP.
+  event: { kind: "event", windowMs: 10 * 60_000, maxPerIp: 10 }
 } satisfies Record<string, RateRule>;
 
 const DAY_MS = 24 * 60 * 60_000;

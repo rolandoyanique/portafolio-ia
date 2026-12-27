@@ -1,0 +1,62 @@
+---
+// Plantilla 1200×630 que scripts/og-images.mjs captura a public/images/og/*.jpg. No se indexa.
+import "@fontsource-variable/space-grotesk";
+import { ogContent, ogKeys } from "../../lib/og";
+
+export const getStaticPaths = () => ogKeys.map((key) => ({ params: { key } }));
+
+const { locale, project, profile } = ogContent(Astro.params.key!);
+const l = (value: Record<"es" | "en", string>) => value[locale];
+---
+
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <title>OG</title>
+    <style>
+      html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; }
+      body {
+        box-sizing: border-box; display: flex; align-items: center; gap: 64px; padding: 0 80px;
+        background: #0b0e13; color: #e6e9ee; font-family: "Segoe UI", system-ui, sans-serif;
+        background-image: linear-gradient(#232a3555 1px, transparent 1px), linear-gradient(90deg, #232a3555 1px, transparent 1px);
+        background-size: 48px 48px;
+      }
+      img { width: 300px; height: 300px; border-radius: 50%; object-fit: cover; border: 6px solid #8ea2ff; box-shadow: 0 0 80px #8ea2ff55; flex-shrink: 0; }
+      .small { width: 88px; height: 88px; border-width: 3px; box-shadow: none; }
+      .badge { display: inline-block; color: #4ade80; border: 2px solid #4ade8066; border-radius: 999px; padding: 6px 18px; font-size: 22px; margin-bottom: 22px; }
+      .eyebrow { color: #8ea2ff; font: 600 22px Consolas, monospace; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 14px; }
+      h1 { font: 700 62px/1.05 "Space Grotesk Variable", sans-serif; margin: 0; letter-spacing: -1px; }
+      .role { color: #8ea2ff; font-size: 30px; font-weight: 600; margin: 16px 0; }
+      p { font-size: 27px; color: #9aa4b2; margin: 0; line-height: 1.35; }
+      .tags { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+      .tags span { border: 1px solid #232a35; border-radius: 8px; padding: 4px 12px; font: 20px Consolas, monospace; color: #e6e9ee; }
+      .author { display: flex; align-items: center; gap: 18px; margin-top: 30px; font-size: 24px; }
+    </style>
+  </head>
+  <body>
+    {project ? (
+      <div>
+        <div class="eyebrow">{locale === "es" ? "Caso de estudio" : "Case study"}</div>
+        <h1>{l(project.title)}</h1>
+        <p style="margin-top: 20px">{l(project.outcome)}</p>
+        <div class="tags">{project.tech.slice(0, 6).map((tech) => <span>{tech}</span>)}</div>
+        <div class="author">
+          <img class="small" src={profile.photo} alt="" />
+          <span><strong>{profile.shortName}</strong> · {l(profile.roles[0].title)}</span>
+        </div>
+      </div>
+    ) : (
+      <>
+        <img src={profile.photo} alt="" />
+        <div>
+          <span class="badge">● {l(profile.availability)}</span>
+          <h1>{profile.shortName}</h1>
+          <div class="role">{locale === "es" ? "Full Stack & Data Engineer · IA" : "Full Stack & Data Engineer · AI"}</div>
+          <p>{l(profile.headline)}</p>
+        </div>
+      </>
+    )}
+  </body>
+</html>

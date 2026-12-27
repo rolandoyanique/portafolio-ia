@@ -37,7 +37,14 @@ export class AssistantUnavailable extends Error {}
 
 /** Llama a Gemini por REST. Lanza AssistantUnavailable si no hay clave, cuota o respuesta válida. */
 export async function askGemini(
-  options: { apiKey: string | undefined; model: string; systemPrompt: string; messages: ChatRequest["messages"] },
+  options: {
+    apiKey: string | undefined;
+    model: string;
+    systemPrompt: string;
+    messages: ChatRequest["messages"];
+    /** Si se da, Gemini responde JSON con esta forma (subconjunto OpenAPI). */
+    responseSchema?: Record<string, unknown>;
+  },
   fetchImpl: typeof fetch = fetch
 ): Promise<string> {
   if (!options.apiKey) throw new AssistantUnavailable("GEMINI_API_KEY no configurada");
@@ -50,7 +57,11 @@ export async function askGemini(
       body: JSON.stringify({
         systemInstruction: { parts: [{ text: options.systemPrompt }] },
         contents: options.messages.map((message) => ({ role: message.role, parts: [{ text: message.text }] })),
-        generationConfig: { temperature: 0.3, maxOutputTokens: 1024 }
+        generationConfig: {
+          temperature: 0.3,
+          maxOutputTokens: options.responseSchema ? 2048 : 1024,
+          ...(options.responseSchema && { responseMimeType: "application/json", responseSchema: options.responseSchema })
+        }
       })
     }
   );
