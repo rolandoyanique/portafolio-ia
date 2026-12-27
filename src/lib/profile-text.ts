@@ -1,5 +1,5 @@
 import type { Locale, Profile } from "../content/schema";
-import { formatYearMonth, yearsSince } from "./format";
+import { experienceByTech, formatDuration, formatYearMonth, monthsInPeriod, yearsSince } from "./format";
 
 /** Perfil en Markdown. Lo usan llms.txt y el contexto del asistente: una sola versión en texto. */
 export function profileToMarkdown(profile: Profile, locale: Locale, now = new Date()): string {
@@ -30,12 +30,18 @@ export function profileToMarkdown(profile: Profile, locale: Locale, now = new Da
     "",
     `## ${es ? "Experiencia" : "Experience"}`,
     ...profile.experience.flatMap((job) => [
-      `### ${t(job.role)} · ${job.company} (${period(job.start, job.end)})`,
+      `### ${t(job.role)} · ${job.company} (${period(job.start, job.end)}; ${formatDuration(monthsInPeriod(job.start, job.end, now), locale)})`,
       ...(job.context ? [t(job.context)] : []),
       ...job.highlights.map((highlight) => `- ${t(highlight)}`),
       ...(job.tech.length ? [`- Stack: ${job.tech.join(", ")}`] : []),
       ""
     ]),
+    `## ${es ? "Años de experiencia laboral por tecnología" : "Years of work experience by technology"}`,
+    es
+      ? "Calculado de los empleos de arriba, sin contar dos veces los periodos que se solapan. Lo que no figura aquí lo usó en proyectos personales o cursos."
+      : "Computed from the jobs above, without double-counting overlapping periods. Anything not listed here comes from personal projects or courses.",
+    ...experienceByTech(profile.experience, now).map(({ tech, months }) => `- ${tech}: ${formatDuration(months, locale)}`),
+    "",
     `## ${es ? "Proyectos" : "Projects"}`,
     ...profile.projects.flatMap((project) => [
       `### ${t(project.title)}`,

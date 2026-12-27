@@ -173,7 +173,7 @@ export const profile = profileSchema.parse({
         en: "Lazy loading plus backend and SQL tuning: 30% faster load times."
       },
       role: { es: "Full Stack y DBA (PostgreSQL 16)", en: "Full stack and DBA (PostgreSQL 16)" },
-      tech: ["Angular 14", "Spring Boot", "Java 11", "PostgreSQL 16", "Jenkins"],
+      tech: ["Angular 14", "TypeScript", "Spring Boot", "Java 11", "PostgreSQL 16", "Jenkins"],
       architecture: [
         { es: "Angular 14 con lazy loading", en: "Angular 14 with lazy loading" },
         { es: "API Spring Boot (Java 11)", en: "Spring Boot API (Java 11)" },
@@ -310,7 +310,7 @@ export const profile = profileSchema.parse({
         { es: "Angular 14 + Spring Boot: 30% menos tiempo de carga.", en: "Angular 14 + Spring Boot: 30% faster load times." },
         { es: "SCRUM, Docker, Jenkins y CI/CD.", en: "SCRUM, Docker, Jenkins and CI/CD." }
       ],
-      tech: ["Angular 14", "Spring Boot", "Java 11", "Oracle 19c", "Oracle APEX", "PostgreSQL 16", "Docker", "Jenkins"]
+      tech: ["Angular 14", "TypeScript", "Spring Boot", "Java 11", "Oracle 19c", "Oracle APEX", "PostgreSQL 16", "Docker", "Jenkins"]
     },
     {
       company: "Dirección General de Migración",

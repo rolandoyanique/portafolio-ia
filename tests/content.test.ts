@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { profile } from "../src/content/profile";
-import { formatYearMonth, yearsSince } from "../src/lib/format";
+import { experienceByTech, formatDuration, formatYearMonth, monthsInPeriod, yearsSince } from "../src/lib/format";
 import { profileToMarkdown } from "../src/lib/profile-text";
 
 describe("profile", () => {
@@ -87,5 +87,29 @@ describe("/sitemap.xml", () => {
       expect(xml).toContain(`<loc>https://example.dev${path}</loc>`);
     }
     expect(xml).toContain('hreflang="en"');
+  });
+});
+
+describe("duraciones", () => {
+  it("cuenta el mes de inicio y el de fin", () => {
+    expect(monthsInPeriod("2014-02", "2021-04")).toBe(87);
+    expect(formatDuration(87, "es")).toBe("7 años y 3 meses");
+    expect(formatDuration(12, "en")).toBe("1 year");
+  });
+
+  it("no cuenta dos veces los meses solapados y une versiones", () => {
+    const result = experienceByTech([
+      { start: "2020-01", end: "2020-12", tech: ["Angular 14", "Vue.js"] },
+      { start: "2020-07", end: "2021-06", tech: ["Angular", "Vue"] }
+    ]);
+    expect(result).toEqual([
+      { tech: "Angular", months: 18 },
+      { tech: "Vue", months: 18 }
+    ]);
+  });
+
+  it("el perfil da los años de PHP de Daza", () => {
+    const php = experienceByTech(profile.experience).find((item) => item.tech === "PHP");
+    expect(php?.months).toBe(87);
   });
 });
