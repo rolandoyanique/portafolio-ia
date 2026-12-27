@@ -548,12 +548,18 @@ code {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 480px), 1fr));
 }
 
-.project img {
+.project img,
+.case-shot {
   width: 100%;
   height: auto;
   border-radius: 10px;
   margin-bottom: 1rem;
   border: 1px solid var(--border);
+}
+
+.case-shot {
+  display: block;
+  margin: 1.5rem 0 0;
 }
 
 .case {

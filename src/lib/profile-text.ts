@@ -52,6 +52,7 @@ export function profileToMarkdown(profile: Profile, locale: Locale, now = new Da
       `- Stack: ${project.tech.join(", ")}`,
       ...(project.decisions ?? []).map((decision) => `- ${t(decision)}`),
       ...(project.repo ? [`- ${es ? "Código" : "Code"}: ${project.repo}`] : []),
+      ...(project.demo ? [`- Demo: ${project.demo}`] : []),
       ""
     ]),
     `## Stack`,

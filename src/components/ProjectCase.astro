@@ -41,6 +41,7 @@ const jsonLd = [
     inLanguage: locale,
     creator: { "@id": url(`${routes.home.es}#person`) },
     ...(project.repo && { codeRepository: project.repo }),
+    ...(project.demo && { sameAs: project.demo }),
     url: url(paths[locale])
   }
 ];
@@ -54,6 +55,8 @@ const jsonLd = [
     <h1 style={`view-transition-name: case-${project.slug}`}>{l(project.title)}</h1>
     <p class="hero-summary">{l(project.summary)}</p>
     <ul class="tags">{project.tech.map((tech) => <li>{tech}</li>)}</ul>
+    {project.demo && <p><a class="button" href={project.demo} rel="noopener" target="_blank">{t.project.demo} ↗</a></p>}
+    {project.image && <img class="case-shot" src={project.image} alt="" width="960" height="540" />}
 
     <dl class="case case-grid">
       <div class="card"><dt>{t.project.challenge}</dt><dd>{l(project.challenge)}</dd></div>
@@ -78,6 +81,7 @@ const jsonLd = [
     )}
 
     <p class="links case-footer">
+      {project.demo && <a class="button" href={project.demo} rel="noopener" target="_blank">{t.project.demo} ↗</a>}
       {project.repo && <a href={project.repo} rel="noopener" target="_blank">{t.project.code} ↗</a>}
       {!project.repo && !project.demo && <span class="muted">{t.project.privateCode}</span>}
       {next.slug !== slug && <a class="button" href={projectPaths(next.slug)[locale]}>{t.caseStudy.next}: {l(next.title)} →</a>}

@@ -91,7 +91,7 @@ export const ui = {
       outcome: "Resultado",
       role: "Rol",
       code: "Código",
-      demo: "Demo",
+      demo: "Probar en vivo",
       privateCode: "Código privado del cliente",
       professional: "Profesional",
       personal: "Personal"
@@ -215,7 +215,7 @@ export const ui = {
       outcome: "Outcome",
       role: "Role",
       code: "Code",
-      demo: "Demo",
+      demo: "Try it live",
       privateCode: "Client's private code",
       professional: "Professional",
       personal: "Personal"
