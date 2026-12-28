@@ -193,25 +193,26 @@ export const profile = profileSchema.parse({
     {
       // Repositorio privado (gráficos de Microsoft); se muestra la demo publicada.
       slug: "simulador-windows",
-      title: { es: "Simulador de instalación de Windows", en: "Windows Installation Simulator" },
+      title: { es: "Máquina del tiempo de Windows", en: "Windows Time Machine" },
       kind: "personal",
       featured: true,
       image: "/images/projects/simulador-windows.webp",
       summary: {
-        es: "Aplicación web para instalar, usar y reparar 17 versiones de Windows, de 3.11 a Server 2025, desde la BIOS hasta el escritorio. Proyecto educativo independiente, sin relación con Microsoft.",
-        en: "Web app to install, use and repair 17 versions of Windows, from 3.11 to Server 2025, from the BIOS to the desktop. Independent educational project, not affiliated with Microsoft."
+        es: "Simulador web que recorre 30 años de Windows: instala, usa y repara 17 versiones, de 3.11 a Server 2025, desde la BIOS hasta el escritorio. Proyecto educativo independiente, sin relación con Microsoft.",
+        en: "Web simulator spanning 30 years of Windows: install, use and repair 17 versions, from 3.11 to Server 2025, from the BIOS to the desktop. Independent educational project, not affiliated with Microsoft."
       },
       challenge: {
         es: "Reproducir 30 años de instaladores, particiones y arranques en el navegador, sin servidor y sin tocar el equipo real.",
         en: "Reproduce 30 years of installers, partitioning and boot flows in the browser, with no server and without touching the real machine."
       },
       outcome: {
-        es: "17 sistemas instalables y usables, prácticas y averías que se comprueban solas, modo aula y uso sin conexión; 491 pruebas automáticas.",
-        en: "17 installable, usable systems, self-checking exercises and faults, a classroom mode and offline use; 491 automated tests."
+        es: "17 sistemas instalables y usables, prácticas y averías que se comprueban solas, modo aula y uso sin conexión; 494 pruebas automáticas.",
+        en: "17 installable, usable systems, self-checking exercises and faults, a classroom mode and offline use; 494 automated tests."
       },
       role: { es: "Diseño y desarrollo", en: "Design and development" },
       tech: ["React 19", "TypeScript", "Vite", "Service Worker (PWA)", "Cloudflare Workers"],
       architecture: [
+        { es: "Portada en línea de tiempo: cinco épocas, qué cambió en cada una y búsqueda", en: "Timeline home: five eras, what changed in each, and search" },
         { es: "Máquina de estados del PC: firmware, arranque, instalación y escritorio", en: "PC state machine: firmware, boot, setup and desktop" },
         { es: "Modelo de discos: MBR, GPT y EFI; FAT16, FAT32 y NTFS; letras de unidad", en: "Disk model: MBR, GPT and EFI; FAT16, FAT32 and NTFS; drive letters" },
         { es: "Consola MS-DOS/CMD y PowerShell; red, dominio y DHCP simulados", en: "MS-DOS/CMD console and PowerShell; simulated network, domain and DHCP" },
@@ -222,6 +223,7 @@ export const profile = profileSchema.parse({
         { es: "La lógica vive en módulos TypeScript separados de la interfaz, así se prueba sin navegador.", en: "Logic lives in TypeScript modules separate from the UI, so it is tested without a browser." },
         { es: "Sin servidor: el progreso se guarda en el navegador y el aula usa archivos descargables; costo cero.", en: "No server: progress stays in the browser and the classroom uses downloadable files; zero cost." },
         { es: "Agregar un sistema con un instalador existente es una entrada de datos, no código nuevo.", en: "Adding a system that reuses an existing installer is a data entry, not new code." },
+        { es: "La línea de tiempo acompaña, no obliga: buscador y acceso directo a cada sistema, y sin animación si el usuario reduce el movimiento.", en: "The timeline guides without forcing: search and direct access to each system, and no animation when the user prefers reduced motion." },
         { es: "El service worker se genera en el build con la huella de cada archivo, para funcionar sin conexión.", en: "The service worker is generated at build time with each file's fingerprint, for offline use." }
       ],
       demo: "https://simulador-windows.rolandoyanique.workers.dev"
